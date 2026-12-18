@@ -27,7 +27,7 @@ header{background:rgba(250,246,236,.94);border-bottom:1px solid rgba(153,111,31,
  background:
  linear-gradient(90deg,rgba(248,240,220,.97) 0%,rgba(248,240,220,.88) 43%,rgba(248,240,220,.25) 100%),
  linear-gradient(0deg,#f7f1e4 0%,transparent 35%),
- url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=2000&q=85') center/cover;
+ url('../images/hero-bg.jpg') center/cover;
 }
 .hero:after{background:radial-gradient(circle at 76% 45%,transparent 0 20%,rgba(150,111,38,.08) 65%)}
 .hero p,.hero-meta{color:#5d513c}
