@@ -320,3 +320,11 @@ h1, h2, h3, h4, h5, h6,
   text-shadow: 0 1px 0 rgba(255,255,255,.35) !important;
   filter: none !important;
 }
+
+/* DEBUG HERO IMAGE */
+.hero {
+    background-image: url('../images/hero-bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
