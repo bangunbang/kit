@@ -87,7 +87,7 @@ header{
  background:
  linear-gradient(90deg,rgba(255,250,235,.96) 0%,rgba(255,247,225,.87) 43%,rgba(255,247,225,.20) 100%),
  linear-gradient(0deg,#fff9eb 0%,transparent 38%),
- url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=2000&q=85') center/cover;
+ url('../images/hero-bg.jpg') center/cover no-repeat !important;
 }
 .hero h1 em,.gold{
  background:linear-gradient(100deg,#9b6812 0%,#e6bd58 28%,#fff0b5 48%,#b77b17 68%,#f1d68e 88%,#98650f 100%);
