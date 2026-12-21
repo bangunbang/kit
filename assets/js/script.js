@@ -3,7 +3,7 @@ const menu=document.getElementById('menu'),links=document.getElementById('navlin
 
 /* RUANG BANGKIT EVENT FEED — isolated from existing navigation behavior */
 (function(){
-  const API_URL = 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwWSbaAsdYLSt2Vi5fHpadXKos6oeSDa3JJaJjwPY0ghMSfOJ11Zizh3IkBUlcU-B6hVA/exec';
   const root = document.getElementById('rb-event-root');
   const history = document.getElementById('rb-event-history');
   if (!root || !history) return;
