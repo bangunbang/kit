@@ -275,7 +275,50 @@ footer {
   }
 }
 
+/* HERO RESPONSIVE — RUANG BANGKIT */
 
+/* Desktop tetap menggunakan gambar lama */
+.hero {
+  background-size: cover !important;
+  background-position: center center !important;
+}
+
+/* Tampilan ponsel */
+@media (max-width: 560px) {
+  .hero {
+    min-height: 760px !important;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8,6,18,.25) 0%,
+        rgba(8,6,18,.55) 45%,
+        #080612 100%
+      ),
+      url('../images/hero-bg-mobile.jpg')
+      center top / cover no-repeat !important;
+  }
+
+  .hero-content {
+    padding: 90px 0 65px !important;
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 46px) !important;
+    line-height: 1.08 !important;
+  }
+
+  .hero p {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+  }
+
+  .hero-meta {
+    flex-wrap: wrap;
+    gap: 16px !important;
+    margin-top: 30px !important;
+  }
+}
 /* ==========================================================
    RUANG BANGKIT — DYNAMIC EVENT SYSTEM
    Isolated styles: only #kegiatan event components.
