@@ -308,8 +308,6 @@ h1, h2, h3, h4, h5, h6,
 */
 .hero {
   background:
-    linear-gradient(90deg, rgba(255,250,235,.96) 0%, rgba(255,247,225,.87) 23%, rgba(255,247,225,.20) 50%),
-    linear-gradient(0deg, #fff9eb 0%, transparent 50%),
     url('../images/hero-bg.jpg') center center / cover no-repeat !important;
 }
 @media (max-width: 850px) {
