@@ -320,37 +320,63 @@ footer {
   }
 }
 
-/* FIX LOGO FOOTER */
-footer .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  max-width: 100%;
-}
-
-footer .brand-mark {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  flex: 0 0 42px;
+/* FOOTER CENTERED */
+footer .footer-inner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-footer .brand-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 42px;
-  max-height: 42px;
-  object-fit: contain;
+  text-align: center;
+  gap: 24px;
 }
 
 footer .footer-brand {
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+footer .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  max-width: 70%;
+  height: auto;
+  text-decoration: none;
+}
+
+footer .footer-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 90px;
+  object-fit: contain;
+}
+
+footer .footer-copy {
+  text-align: center;
+  max-width: 440px;
+  margin: 14px auto 0;
+}
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  width: 100%;
+}
+
+footer .copyright {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: center;
+  gap: 10px 24px;
 }
 /* ==========================================================
    RUANG BANGKIT — DYNAMIC EVENT SYSTEM
