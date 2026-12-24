@@ -154,6 +154,17 @@ body.rb-article-open{overflow:hidden}
 }
 </style>
 
+
+<style id="rb-gallery-cms-style">
+#rb-gallery-root .rb-gallery-state{grid-column:1/-1;min-height:150px;display:grid;place-items:center;padding:24px;border:1px dashed rgba(196,181,253,.22);border-radius:12px;color:#b9b2ca;text-align:center}
+#rb-gallery-root .gallery-item{display:block;text-decoration:none;color:#fff;background-color:#211632;background-image:linear-gradient(135deg,#171020,#39204f);}
+#rb-gallery-root .gallery-item.rb-gallery-no-image{background-image:radial-gradient(circle at 78% 20%,rgba(217,70,239,.35),transparent 34%),linear-gradient(135deg,#171020,#39204f)!important}
+#rb-gallery-root .gallery-item .gallery-label{right:14px;line-height:1.35}
+#rb-gallery-root .rb-gallery-kind{position:absolute;z-index:2;top:13px;left:13px;padding:6px 9px;border:1px solid rgba(255,255,255,.3);border-radius:30px;background:rgba(8,6,18,.72);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#rb-gallery-root .gallery-item:focus-visible{outline:2px solid #c084fc;outline-offset:3px}
+@media(max-width:560px){#rb-gallery-root .rb-gallery-state{min-height:120px}}
+</style>
+
 </head>
 <body>
 <div class="topline"></div>
@@ -166,7 +177,7 @@ body.rb-article-open{overflow:hidden}
 <div class="rb-event-history-wrap"><div class="rb-history-heading"><span class="eyebrow">Perjalanan komunitas</span><h3>Riwayat <span class="gold">Batch</span></h3></div><div id="rb-event-history" class="rb-event-history"><p class="rb-muted">Riwayat event akan ditampilkan di sini.</p></div></div>
 </div></section>
 <section class="section" style="padding-top:15px"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Dari komunitas</div><h2>Aktivitas <span class="gold">Terbaru</span></h2></div><a class="text-link" href="#galeri">Lihat dokumentasi ↗</a></div><div class="cards"><article class="activity-card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><small>Sharing Bisnis & edukasi</small><h3>Belajar dari Pengalaman</h3><p>Ruang diskusi untuk mendapatkan sudut pandang dan wawasan baru dalam membangun bisnis.</p></div></article><article class="activity-card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><small>Sharing session</small><h3>Berbagi, Bukan Berjalan Sendiri</h3><p>Menghubungkan orang-orang dengan semangat bertumbuh dan saling mendukung.</p></div></article><article class="activity-card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><small>Networking</small><h3>Bangun Koneksi Bermakna</h3><p>Kesempatan bertemu, bertukar ide, dan membuka kolaborasi baru.</p></div></article></div></div></section>
-<section class="section" id="galeri" style="background:#10100e"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Momen & cerita</div><h2>Dokumentasi <span class="gold">Kegiatan</span></h2></div><p class="section-intro">Setiap pertemuan menyimpan cerita. Galeri ini akan menjadi arsip perjalanan Ruang Bangkit.</p></div><div class="gallery"><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80')"><span class="gallery-label">Sharing Bisnis & inspirasi</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Networking</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Kebersamaan</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Kolaborasi</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Komunitas</span></div></div></div></section>
+<section class="section" id="galeri" style="background:#10100e"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Momen & cerita</div><h2>Dokumentasi <span class="gold">Kegiatan</span></h2></div><p class="section-intro">Setiap pertemuan menyimpan cerita. Galeri ini akan menjadi arsip perjalanan Ruang Bangkit.</p></div><div class="gallery" id="rb-gallery-root"><div class="rb-gallery-state">Memuat dokumentasi Ruang Bangkit...</div></div></div></section>
 
 <section class="section rb-articles-section" id="artikel">
   <div class="wrap">
@@ -197,73 +208,4 @@ body.rb-article-open{overflow:hidden}
 </div>
 
 <section class="section" id="video"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Tonton & pelajari</div><h2>Video & <span class="gold">Cerita</span></h2></div><p class="section-intro">Cuplikan kegiatan, insight bisnis, dan cerita inspiratif dari kanal sosial media Ruang Bangkit.</p></div><div class="video-grid"><a class="video-tile" href="#gabung" style="background-image:url('https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=700&q=80')"><span class="play">▶</span><span class="video-caption"><small>Instagram Reels</small><strong>Insight & inspirasi bisnis</strong></span></a><a class="video-tile" href="#gabung" style="background-image:url('https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80')"><span class="play">▶</span><span class="video-caption"><small>TikTok</small><strong>Potongan momen kegiatan</strong></span></a><a class="video-tile" href="#gabung" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80')"><span class="play">▶</span><span class="video-caption"><small>Behind the scene</small><strong>Di balik Ruang Bangkit</strong></span></a></div></div></section>
-<section class="section about" id="tentang"><div class="wrap about-grid"><div class="about-visual"></div><div class="about-copy"><div class="eyebrow">Tentang Ruang Bangkit</div><h2>Perjalanan Besar<br>Dimulai dari <span class="gold">Langkah Bersama.</span></h2><p>Ruang Bangkit adalah ruang untuk belajar, berbagi pengalaman, memperluas jaringan, dan saling menguatkan. Kami percaya pertumbuhan tidak harus dijalani sendirian. Melalui sharing bisnis, dan kolaborasi, setiap orang punya kesempatan untuk berkembang.</p><div class="values"><div class="value"><strong>Belajar</strong><span>Terus menambah wawasan.</span></div><div class="value"><strong>Bertumbuh</strong><span>Mengembangkan potensi.</span></div><div class="value"><strong>Berkolaborasi</strong><span>Maju bersama komunitas.</span></div></div></div></div></section>
-<section class="join" id="gabung"><div class="wrap"><div class="eyebrow">Mulai langkahmu</div><h2>Saatnya <span class="gold">Ruang Bangkit.</span></h2><p>Jadilah bagian dari lingkungan yang saling mendukung untuk belajar, membangun koneksi, dan bertumbuh bersama.</p><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">Hubungi Kami <span>↗</span></a></div></section>
-</main>
-<footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brand-mark"><span>RB</span></span><span>RUANG <span class="gold">BANGKIT</span></span></a><p class="footer-copy">Ruang belajar, berbagi pengalaman, dan bertumbuh bersama para pelaku bisnis.</p></div><div class="footer-links"><a href="#kegiatan">Kegiatan</a><a href="#galeri">Galeri</a><a href="#video">Video</a><a href="#tentang">Tentang</a></div></div><div class="copyright"><span>© <span id="year"></span> Ruang Bangkit. All rights reserved.</span><span>Belajar • Bertumbuh • Berkolaborasi</span></div></div></footer>
-<div class="notice" id="notice">Konten ini akan terhubung ke dashboard pada tahap berikutnya.</div>
-
-
-<script id="rb-articles-script">
-(function(){
-  const API='https://script.google.com/macros/s/AKfycbwWSbaAsdYLSt2Vi5fHpadXKos6oeSDa3JJaJjwPY0ghMSfOJ11Zizh3IkBUlcU-B6hVA/exec';
-  const root=document.getElementById('rb-articles-root');
-  if(!root) return;
-  let articles=[];
-  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function dateLabel(v){
-    if(!v) return '';
-    const d=new Date(v);
-    if(Number.isNaN(d.getTime())) return String(v);
-    return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-  }
-  function loadArticles(){
-    const callback='rbArticlesCallback_'+Date.now();
-    const script=document.createElement('script');
-    let done=false;
-    const timeout=setTimeout(()=>finishError('Artikel belum dapat dimuat. Silakan coba lagi nanti.'),12000);
-    function cleanup(){clearTimeout(timeout);script.remove();try{delete window[callback]}catch(e){window[callback]=undefined}}
-    function finishError(msg){if(done)return;done=true;cleanup();root.innerHTML='<div class="rb-article-empty">'+esc(msg)+'</div>'}
-    window[callback]=function(payload){
-      if(done)return;done=true;cleanup();
-      if(!payload||payload.ok!==true||!Array.isArray(payload.data)){root.innerHTML='<div class="rb-article-empty">Belum ada artikel yang dipublikasikan.</div>';return}
-      articles=payload.data.filter(a=>String(a.status||'').toLowerCase()==='published');
-      render();
-    };
-    script.onerror=()=>finishError('Koneksi artikel belum tersedia.');
-    script.src=API+'?action=publicContent&type=articles&callback='+callback;
-    document.head.appendChild(script);
-  }
-  function render(){
-    if(!articles.length){root.innerHTML='<div class="rb-article-empty">Belum ada artikel yang dipublikasikan.</div>';return}
-    root.innerHTML=articles.map((a,i)=>{
-      const title=esc(a.title||'Artikel Ruang Bangkit');
-      const cover=a.coverUrl?'<img class="rb-article-cover" src="'+esc(a.coverUrl)+'" alt="'+title+'" loading="lazy">':'<div class="rb-article-cover-fallback">'+title+'</div>';
-      const meta=[a.category||'Artikel Ruang Bangkit',dateLabel(a.publishedAt)].filter(Boolean).map(esc).join(' · ');
-      const excerpt=esc(a.excerpt||'Baca cerita dan pembelajaran terbaru dari Ruang Bangkit.');
-      return '<article class="rb-article-card">'+cover+'<div class="rb-article-content"><div class="rb-article-meta">'+meta+'</div><h3>'+title+'</h3><p>'+excerpt+'</p><button class="rb-article-read" type="button" data-article-index="'+i+'">Baca Selengkapnya ↗</button></div></article>';
-    }).join('');
-  }
-  function openArticle(index){
-    const a=articles[index];if(!a)return;
-    const modal=document.getElementById('rb-article-modal');
-    document.getElementById('rb-article-modal-title').textContent=a.title||'Artikel Ruang Bangkit';
-    document.getElementById('rb-article-modal-meta').textContent=[a.category||'RUANG BANGKIT JOURNAL',dateLabel(a.publishedAt)].filter(Boolean).join(' · ');
-    const cover=document.getElementById('rb-article-modal-cover');
-    cover.style.backgroundImage=a.coverUrl?'url("'+String(a.coverUrl).replace(/["\\]/g,'')+'")':'';
-    const body=document.getElementById('rb-article-modal-body');
-    body.textContent=a.body||a.excerpt||'Konten artikel belum tersedia.';
-    modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('rb-article-open');
-  }
-  function closeArticle(){
-    const modal=document.getElementById('rb-article-modal');
-    modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('rb-article-open');
-  }
-  root.addEventListener('click',e=>{const b=e.target.closest('[data-article-index]');if(b)openArticle(Number(b.dataset.articleIndex));});
-  document.getElementById('rb-article-modal').addEventListener('click',e=>{if(e.target.closest('[data-close-article]'))closeArticle();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticle();});
-  loadArticles();
-})();
-</script>
-
-</body></html>
+<section class="section about" id="tentang"><div
