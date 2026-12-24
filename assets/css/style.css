@@ -319,6 +319,39 @@ footer {
     margin-top: 30px !important;
   }
 }
+
+/* FIX LOGO FOOTER */
+footer .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+footer .brand-mark {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+footer .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 42px;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+footer .footer-brand {
+  min-width: 0;
+}
 /* ==========================================================
    RUANG BANGKIT — DYNAMIC EVENT SYSTEM
    Isolated styles: only #kegiatan event components.
