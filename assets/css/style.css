@@ -422,6 +422,36 @@ footer .copyright {
   text-align: center;
   gap: 10px 24px;
 }
+/* PENYESUAIAN JARAK FOOTER DESKTOP */
+@media (min-width: 769px) {
+
+  footer .footer-inner {
+    padding-left: 7%;
+    padding-right: 7%;
+    box-sizing: border-box;
+  }
+
+  footer .footer-brand {
+    padding-left: 0;
+  }
+
+  footer .footer-links {
+    padding-right: 0;
+    gap: 32px;
+  }
+
+  footer .footer-copy {
+    max-width: 440px;
+  }
+
+  footer .copyright {
+    padding-left: 7%;
+    padding-right: 7%;
+    box-sizing: border-box;
+  }
+
+}
+
 /* ==========================================================
    RUANG BANGKIT — DYNAMIC EVENT SYSTEM
    Isolated styles: only #kegiatan event components.
