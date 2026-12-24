@@ -25,8 +25,135 @@
 <title>Ruang Bangkit — Belajar, Berbagi & Bertumbuh Bersama</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="assets/css/style.css?v=6">
+<style id="rb-history-layout-fix">
+/* RIWAYAT BATCH — layout rapi, heading di atas dan kartu memenuhi lebar */
+.rb-event-history-wrap{
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:44px 0 0 !important;
+  padding:30px !important;
+  border:1px solid rgba(196,181,253,.16) !important;
+  border-radius:22px !important;
+  background:linear-gradient(145deg,rgba(20,13,35,.78),rgba(9,7,18,.78)) !important;
+  overflow:hidden !important;
+}
+.rb-history-heading{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 22px !important;
+}
+.rb-history-heading .eyebrow{
+  margin:0 0 8px !important;
+}
+.rb-history-heading h3{
+  margin:0 !important;
+  font-size:clamp(24px,3vw,32px) !important;
+  line-height:1.2 !important;
+}
+#rb-event-history.rb-event-history{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)) !important;
+  align-items:stretch !important;
+  justify-content:start !important;
+  gap:18px !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+#rb-event-history .rb-history-card{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  height:100% !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+#rb-event-history .rb-history-card img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  object-fit:cover;
+  border-radius:10px;
+}
+#rb-event-history .rb-history-card h4{
+  line-height:1.4 !important;
+  overflow-wrap:anywhere;
+}
+#rb-event-history .rb-history-card p{
+  line-height:1.7 !important;
+}
+.rb-event-history-wrap .rb-history-controls,
+.rb-event-history-wrap .rb-carousel-controls{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:9px;
+  margin:0 0 14px auto;
+}
+.rb-event-history-wrap .rb-history-controls button,
+.rb-event-history-wrap .rb-carousel-controls button{
+  position:static !important;
+  transform:none !important;
+}
+@media(max-width:850px){
+  .rb-event-history-wrap{padding:24px !important}
+  #rb-event-history.rb-event-history{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)) !important}
+}
+@media(max-width:560px){
+  .rb-event-history-wrap{margin-top:30px !important;padding:19px !important;border-radius:17px !important}
+  .rb-history-heading{margin-bottom:17px !important}
+  #rb-event-history.rb-event-history{grid-template-columns:1fr !important;gap:13px !important}
+  #rb-event-history .rb-history-card{padding:16px !important}
+}
+</style>
 <script src="assets/js/script.js?v=6" defer></script>
+
+<style id="rb-articles-style">
+.rb-articles-section{position:relative}
+.rb-articles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:stretch}
+.rb-article-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(196,181,253,.16);border-radius:18px;background:linear-gradient(145deg,rgba(24,16,39,.96),rgba(11,8,20,.98));box-shadow:0 14px 35px rgba(0,0,0,.18);transition:transform .25s ease,border-color .25s ease}
+.rb-article-card:hover{transform:translateY(-4px);border-color:rgba(192,132,252,.5)}
+.rb-article-cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:linear-gradient(135deg,#241538,#5b21b6 55%,#c026d3)}
+.rb-article-cover-fallback{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 75% 20%,rgba(217,70,239,.45),transparent 34%),linear-gradient(135deg,#100b1c,#35204e);color:#fff;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.15}
+.rb-article-content{display:flex;flex:1;flex-direction:column;padding:20px}
+.rb-article-meta{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c4b5fd;font-weight:800;margin-bottom:9px}
+.rb-article-content h3{font-size:19px;line-height:1.35;margin:0 0 10px;color:#fff}
+.rb-article-content p{font-size:14px;line-height:1.7;color:#b9b2ca;margin:0 0 18px}
+.rb-article-read{margin-top:auto;align-self:flex-start;border:1px solid rgba(196,181,253,.25);background:rgba(147,51,234,.14);color:#e9d5ff;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
+.rb-article-read:hover{background:rgba(147,51,234,.28)}
+.rb-article-loading,.rb-article-empty{grid-column:1/-1;padding:24px;border:1px dashed rgba(196,181,253,.2);border-radius:14px;color:#b9b2ca;text-align:center}
+.rb-article-modal{display:none;position:fixed;inset:0;z-index:9999;padding:24px;overflow-y:auto}
+.rb-article-modal.is-open{display:flex;align-items:flex-start;justify-content:center}
+.rb-article-backdrop{position:fixed;inset:0;background:rgba(3,2,8,.82);backdrop-filter:blur(8px)}
+.rb-article-dialog{position:relative;z-index:1;width:min(860px,100%);margin:auto;background:#100b1c;border:1px solid rgba(196,181,253,.22);border-radius:20px;overflow:hidden;box-shadow:0 25px 80px #0009}
+.rb-article-close{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;background:#090611dd;color:#fff;font-size:26px;cursor:pointer}
+.rb-article-modal-cover{width:100%;aspect-ratio:16/7;background:linear-gradient(135deg,#241538,#5b21b6 55%,#c026d3);background-size:cover;background-position:center}
+.rb-article-modal-content{padding:clamp(20px,4vw,38px)}
+.rb-article-modal-content h2{font-size:clamp(25px,4vw,38px);line-height:1.2;color:#fff;margin:10px 0 22px}
+.rb-article-modal-body{color:#ded8e9;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.rb-article-modal-body p{margin:0 0 16px}
+body.rb-article-open{overflow:hidden}
+@media(max-width:600px){
+ .rb-articles-grid{grid-template-columns:1fr;gap:15px}
+ .rb-article-content{padding:17px}
+ .rb-article-content h3{font-size:18px}
+ .rb-article-modal{padding:10px}
+ .rb-article-dialog{border-radius:15px}
+ .rb-article-modal-cover{aspect-ratio:16/9}
+ .rb-article-modal-content{padding:20px 17px}
+ .rb-article-modal-body{font-size:14px}
+}
+</style>
+
 </head>
 <body>
 <div class="topline"></div>
@@ -40,11 +167,103 @@
 </div></section>
 <section class="section" style="padding-top:15px"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Dari komunitas</div><h2>Aktivitas <span class="gold">Terbaru</span></h2></div><a class="text-link" href="#galeri">Lihat dokumentasi ↗</a></div><div class="cards"><article class="activity-card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><small>Sharing Bisnis & edukasi</small><h3>Belajar dari Pengalaman</h3><p>Ruang diskusi untuk mendapatkan sudut pandang dan wawasan baru dalam membangun bisnis.</p></div></article><article class="activity-card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><small>Sharing session</small><h3>Berbagi, Bukan Berjalan Sendiri</h3><p>Menghubungkan orang-orang dengan semangat bertumbuh dan saling mendukung.</p></div></article><article class="activity-card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80')"></div><div class="card-body"><small>Networking</small><h3>Bangun Koneksi Bermakna</h3><p>Kesempatan bertemu, bertukar ide, dan membuka kolaborasi baru.</p></div></article></div></div></section>
 <section class="section" id="galeri" style="background:#10100e"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Momen & cerita</div><h2>Dokumentasi <span class="gold">Kegiatan</span></h2></div><p class="section-intro">Setiap pertemuan menyimpan cerita. Galeri ini akan menjadi arsip perjalanan Ruang Bangkit.</p></div><div class="gallery"><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80')"><span class="gallery-label">Sharing Bisnis & inspirasi</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Networking</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Kebersamaan</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Kolaborasi</span></div><div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80')"><span class="gallery-label">Komunitas</span></div></div></div></section>
+
+<section class="section rb-articles-section" id="artikel">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Cerita & wawasan</div>
+        <h2>Artikel & <span class="gold">Aktivitas Terbaru</span></h2>
+      </div>
+      <p class="section-intro">Cerita perjalanan, pembelajaran, dan kabar terbaru dari komunitas Ruang Bangkit.</p>
+    </div>
+    <div id="rb-articles-root" class="rb-articles-grid">
+      <div class="rb-article-loading">Memuat artikel Ruang Bangkit...</div>
+    </div>
+  </div>
+</section>
+
+<div class="rb-article-modal" id="rb-article-modal" aria-hidden="true">
+  <div class="rb-article-backdrop" data-close-article></div>
+  <article class="rb-article-dialog" role="dialog" aria-modal="true" aria-labelledby="rb-article-modal-title">
+    <button class="rb-article-close" type="button" aria-label="Tutup artikel" data-close-article>×</button>
+    <div class="rb-article-modal-cover" id="rb-article-modal-cover"></div>
+    <div class="rb-article-modal-content">
+      <div class="eyebrow" id="rb-article-modal-meta">RUANG BANGKIT JOURNAL</div>
+      <h2 id="rb-article-modal-title"></h2>
+      <div class="rb-article-modal-body" id="rb-article-modal-body"></div>
+    </div>
+  </article>
+</div>
+
 <section class="section" id="video"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Tonton & pelajari</div><h2>Video & <span class="gold">Cerita</span></h2></div><p class="section-intro">Cuplikan kegiatan, insight bisnis, dan cerita inspiratif dari kanal sosial media Ruang Bangkit.</p></div><div class="video-grid"><a class="video-tile" href="#gabung" style="background-image:url('https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=700&q=80')"><span class="play">▶</span><span class="video-caption"><small>Instagram Reels</small><strong>Insight & inspirasi bisnis</strong></span></a><a class="video-tile" href="#gabung" style="background-image:url('https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&w=700&q=80')"><span class="play">▶</span><span class="video-caption"><small>TikTok</small><strong>Potongan momen kegiatan</strong></span></a><a class="video-tile" href="#gabung" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80')"><span class="play">▶</span><span class="video-caption"><small>Behind the scene</small><strong>Di balik Ruang Bangkit</strong></span></a></div></div></section>
 <section class="section about" id="tentang"><div class="wrap about-grid"><div class="about-visual"></div><div class="about-copy"><div class="eyebrow">Tentang Ruang Bangkit</div><h2>Perjalanan Besar<br>Dimulai dari <span class="gold">Langkah Bersama.</span></h2><p>Ruang Bangkit adalah ruang untuk belajar, berbagi pengalaman, memperluas jaringan, dan saling menguatkan. Kami percaya pertumbuhan tidak harus dijalani sendirian. Melalui sharing bisnis, dan kolaborasi, setiap orang punya kesempatan untuk berkembang.</p><div class="values"><div class="value"><strong>Belajar</strong><span>Terus menambah wawasan.</span></div><div class="value"><strong>Bertumbuh</strong><span>Mengembangkan potensi.</span></div><div class="value"><strong>Berkolaborasi</strong><span>Maju bersama komunitas.</span></div></div></div></div></section>
 <section class="join" id="gabung"><div class="wrap"><div class="eyebrow">Mulai langkahmu</div><h2>Saatnya <span class="gold">Ruang Bangkit.</span></h2><p>Jadilah bagian dari lingkungan yang saling mendukung untuk belajar, membangun koneksi, dan bertumbuh bersama.</p><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">Hubungi Kami <span>↗</span></a></div></section>
 </main>
 <footer><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brand-mark"><span>RB</span></span><span>RUANG <span class="gold">BANGKIT</span></span></a><p class="footer-copy">Ruang belajar, berbagi pengalaman, dan bertumbuh bersama para pelaku bisnis.</p></div><div class="footer-links"><a href="#kegiatan">Kegiatan</a><a href="#galeri">Galeri</a><a href="#video">Video</a><a href="#tentang">Tentang</a></div></div><div class="copyright"><span>© <span id="year"></span> Ruang Bangkit. All rights reserved.</span><span>Belajar • Bertumbuh • Berkolaborasi</span></div></div></footer>
 <div class="notice" id="notice">Konten ini akan terhubung ke dashboard pada tahap berikutnya.</div>
-<script src="assets/js/script.js?v=4" defer></script>
+
+
+<script id="rb-articles-script">
+(function(){
+  const API='https://script.google.com/macros/s/AKfycbwWSbaAsdYLSt2Vi5fHpadXKos6oeSDa3JJaJjwPY0ghMSfOJ11Zizh3IkBUlcU-B6hVA/exec';
+  const root=document.getElementById('rb-articles-root');
+  if(!root) return;
+  let articles=[];
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function dateLabel(v){
+    if(!v) return '';
+    const d=new Date(v);
+    if(Number.isNaN(d.getTime())) return String(v);
+    return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  }
+  function loadArticles(){
+    const callback='rbArticlesCallback_'+Date.now();
+    const script=document.createElement('script');
+    let done=false;
+    const timeout=setTimeout(()=>finishError('Artikel belum dapat dimuat. Silakan coba lagi nanti.'),12000);
+    function cleanup(){clearTimeout(timeout);script.remove();try{delete window[callback]}catch(e){window[callback]=undefined}}
+    function finishError(msg){if(done)return;done=true;cleanup();root.innerHTML='<div class="rb-article-empty">'+esc(msg)+'</div>'}
+    window[callback]=function(payload){
+      if(done)return;done=true;cleanup();
+      if(!payload||payload.ok!==true||!Array.isArray(payload.data)){root.innerHTML='<div class="rb-article-empty">Belum ada artikel yang dipublikasikan.</div>';return}
+      articles=payload.data.filter(a=>String(a.status||'').toLowerCase()==='published');
+      render();
+    };
+    script.onerror=()=>finishError('Koneksi artikel belum tersedia.');
+    script.src=API+'?action=publicContent&type=articles&callback='+callback;
+    document.head.appendChild(script);
+  }
+  function render(){
+    if(!articles.length){root.innerHTML='<div class="rb-article-empty">Belum ada artikel yang dipublikasikan.</div>';return}
+    root.innerHTML=articles.map((a,i)=>{
+      const title=esc(a.title||'Artikel Ruang Bangkit');
+      const cover=a.coverUrl?'<img class="rb-article-cover" src="'+esc(a.coverUrl)+'" alt="'+title+'" loading="lazy">':'<div class="rb-article-cover-fallback">'+title+'</div>';
+      const meta=[a.category||'Artikel Ruang Bangkit',dateLabel(a.publishedAt)].filter(Boolean).map(esc).join(' · ');
+      const excerpt=esc(a.excerpt||'Baca cerita dan pembelajaran terbaru dari Ruang Bangkit.');
+      return '<article class="rb-article-card">'+cover+'<div class="rb-article-content"><div class="rb-article-meta">'+meta+'</div><h3>'+title+'</h3><p>'+excerpt+'</p><button class="rb-article-read" type="button" data-article-index="'+i+'">Baca Selengkapnya ↗</button></div></article>';
+    }).join('');
+  }
+  function openArticle(index){
+    const a=articles[index];if(!a)return;
+    const modal=document.getElementById('rb-article-modal');
+    document.getElementById('rb-article-modal-title').textContent=a.title||'Artikel Ruang Bangkit';
+    document.getElementById('rb-article-modal-meta').textContent=[a.category||'RUANG BANGKIT JOURNAL',dateLabel(a.publishedAt)].filter(Boolean).join(' · ');
+    const cover=document.getElementById('rb-article-modal-cover');
+    cover.style.backgroundImage=a.coverUrl?'url("'+String(a.coverUrl).replace(/["\\]/g,'')+'")':'';
+    const body=document.getElementById('rb-article-modal-body');
+    body.textContent=a.body||a.excerpt||'Konten artikel belum tersedia.';
+    modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('rb-article-open');
+  }
+  function closeArticle(){
+    const modal=document.getElementById('rb-article-modal');
+    modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('rb-article-open');
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-article-index]');if(b)openArticle(Number(b.dataset.articleIndex));});
+  document.getElementById('rb-article-modal').addEventListener('click',e=>{if(e.target.closest('[data-close-article]'))closeArticle();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticle();});
+  loadArticles();
+})();
+</script>
+
 </body></html>
