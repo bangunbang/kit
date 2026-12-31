@@ -154,12 +154,293 @@ body.rb-article-open{overflow:hidden}
 }
 </style>
 
+<style id="rb-programs-style">
+.rb-programs-section{
+  position:relative;
+  background:radial-gradient(circle at 82% 20%,rgba(232,189,77,.10),transparent 36%),radial-gradient(circle at 12% 85%,rgba(147,51,234,.14),transparent 40%),#0e0b16;
+  border-top:1px solid rgba(196,181,253,.12);
+  border-bottom:1px solid rgba(196,181,253,.12);
+}
+.rb-programs-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.rb-prog-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:28px 24px 24px;
+  border-radius:20px;
+  border:1px solid rgba(196,181,253,.18);
+  background:linear-gradient(155deg,rgba(24,18,36,.96),rgba(13,10,20,.98));
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.rb-prog-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(232,189,77,.52);
+  box-shadow:0 22px 48px rgba(0,0,0,.38);
+}
+.rb-prog-card.is-featured{
+  border:1.5px solid rgba(232,189,77,.78);
+  background:linear-gradient(155deg,rgba(36,28,16,.96),rgba(17,15,18,.99));
+  box-shadow:0 20px 50px rgba(232,189,77,.12);
+}
+.rb-prog-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:14px;
+}
+.rb-prog-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#e9d5ff;
+  background:rgba(147,51,234,.22);
+  border:1px solid rgba(196,181,253,.32);
+}
+.rb-prog-card.is-featured .rb-prog-badge{
+  color:#141517;
+  background:#e8bd4d;
+  border-color:#e8bd4d;
+}
+.rb-prog-badge.is-free{
+  color:#bbf7d0;
+  background:rgba(34,197,94,.16);
+  border-color:rgba(34,197,94,.4);
+}
+.rb-prog-num{
+  font-size:11px;
+  font-weight:800;
+  color:#9d95ad;
+  letter-spacing:.06em;
+}
+.rb-prog-card h3{
+  margin:0 0 8px;
+  font-size:21px;
+  line-height:1.28;
+  color:#fff;
+  font-weight:800;
+}
+.rb-prog-desc{
+  margin:0 0 18px;
+  font-size:13.8px;
+  line-height:1.65;
+  color:#b9b2ca;
+}
+.rb-prog-pricebox{
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+  margin-bottom:18px;
+}
+.rb-prog-card.is-featured .rb-prog-pricebox{
+  background:rgba(232,189,77,.09);
+  border-color:rgba(232,189,77,.32);
+}
+.rb-prog-old{
+  position:relative;
+  display:inline-block;
+  padding:1px 6px;
+  margin-bottom:4px;
+  font-size:14px;
+  font-weight:700;
+  color:#b4bcc4;
+}
+.rb-prog-old::before,
+.rb-prog-old::after{
+  content:"";
+  position:absolute;
+  left:-3px;
+  right:-3px;
+  top:50%;
+  height:2.5px;
+  border-radius:999px;
+  background:#ef4444;
+  pointer-events:none;
+}
+.rb-prog-old::before{transform:translateY(-50%) rotate(-10deg)}
+.rb-prog-old::after{transform:translateY(-50%) rotate(10deg)}
+.rb-prog-price{
+  display:block;
+  font-size:28px;
+  line-height:1.1;
+  font-weight:800;
+  color:#e8bd4d;
+  letter-spacing:-.02em;
+}
+.rb-prog-price.is-free{color:#4ade80}
+.rb-prog-note{
+  display:block;
+  margin-top:4px;
+  font-size:11.5px;
+  font-weight:600;
+  color:#a8a2b5;
+}
+.rb-prog-list{
+  list-style:none;
+  margin:0 0 22px;
+  padding:0;
+  display:grid;
+  gap:9px;
+  font-size:13.6px;
+  color:#ded8e9;
+  line-height:1.5;
+}
+.rb-prog-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+}
+.rb-prog-list li::before{
+  content:"✓";
+  flex:0 0 18px;
+  height:18px;
+  margin-top:2px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:800;
+  color:#141517;
+  background:#e8bd4d;
+}
+.rb-prog-list.is-free li::before{background:#4ade80}
+.rb-prog-cta{
+  margin-top:auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:13px 16px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:800;
+  text-decoration:none;
+  color:#fff;
+  background:rgba(147,51,234,.22);
+  border:1px solid rgba(196,181,253,.35);
+  transition:transform .16s ease,background .16s ease,border-color .16s ease;
+}
+.rb-prog-cta:hover{
+  transform:translateY(-1px);
+  background:rgba(147,51,234,.36);
+  border-color:#c084fc;
+}
+.rb-prog-cta.is-gold{
+  color:#141517;
+  background:#e8bd4d;
+  border-color:#e8bd4d;
+}
+.rb-prog-cta.is-gold:hover{
+  background:#f2cb65;
+  border-color:#f2cb65;
+}
+.rb-prog-cta.is-free{
+  color:#091f12;
+  background:#4ade80;
+  border-color:#4ade80;
+}
+.rb-prog-cta.is-free:hover{background:#86efac}
+@media(max-width:960px){
+  .rb-programs-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+}
+@media(max-width:600px){
+  .rb-prog-card{padding:22px 18px 20px}
+  .rb-prog-price{font-size:25px}
+}
+</style>
+
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Ruang Bangkit - Beranda"><img class="brand-logo" src="assets/images/logo-ruang-bangkit.webp" alt="Ruang Bangkit"></a><nav class="navlinks" id="navlinks"><a href="#home">Beranda</a><a href="#kegiatan">Kegiatan</a><a href="#galeri">Galeri</a><a href="#artikel">Artikel</a><a href="#tentang">Tentang Kami</a><a href="#alamat">Alamat Kami</a></nav><a class="nav-cta" href="/private">Diskusi Privat ↗</a><button class="menu" id="menu" aria-label="Buka menu">☰</button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Ruang Bangkit - Beranda"><img class="brand-logo" src="assets/images/logo-ruang-bangkit.webp" alt="Ruang Bangkit"></a><nav class="navlinks" id="navlinks"><a href="#home">Beranda</a><a href="#program">Program</a><a href="#kegiatan">Kegiatan</a><a href="#galeri">Galeri</a><a href="#artikel">Artikel</a><a href="#tentang">Tentang Kami</a><a href="#alamat">Alamat Kami</a></nav><a class="nav-cta" href="#program">Program Privat ↗</a><button class="menu" id="menu" aria-label="Buka menu">☰</button></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-content"><div class="eyebrow">Komunitas • Edukasi • Kolaborasi</div><h1>BANGUN<br> BISNISMU.<br><em>BANGKITKAN</em><br>POTENSIMU.</h1><p>Ruang belajar, berbagi pengalaman, dan bertumbuh bersama para pelaku bisnis. Karena langkah besar selalu dimulai dari keberanian untuk bangkit.</p><div class="hero-actions"><a class="btn" href="#kegiatan">Jelajahi Kegiatan <span>↗</span></a><!--<a class="btn btn-outline" href="#tentang">Kenali Kami</a>--></div><div class="hero-meta"><div><strong>LEARN</strong>Belajar bersama</div><div><strong>GROW</strong>Bertumbuh bersama</div><div><strong>BUILD</strong>Membangun masa depan</div></div></div></div></section>
+<section class="section rb-programs-section" id="program">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Program Ruang Bangkit</div>
+        <h2>Pilih Jalur <span class="gold">Belajar &amp; Pendampingan</span></h2>
+      </div>
+      <p class="section-intro">Mulai dari sharing komunitas gratis, diskusi empat mata, hingga pendampingan penuh sampai bisnis kontraktor Anda jalan mandiri.</p>
+    </div>
+    <div class="rb-programs-grid">
+      <article class="rb-prog-card">
+        <div class="rb-prog-head">
+          <span class="rb-prog-badge is-free">Gratis · Komunitas</span>
+          <span class="rb-prog-num">01</span>
+        </div>
+        <h3>Sharing Bisnis Kontraktor</h3>
+        <p class="rb-prog-desc">Sesi kumpul dan berbagi pengalaman nyata seputar bisnis kontraktor bersama komunitas Ruang Bangkit.</p>
+        <div class="rb-prog-pricebox">
+          <span class="rb-prog-price is-free">GRATIS</span>
+          <span class="rb-prog-note">Sesuai jadwal batch yang dibuka</span>
+        </div>
+        <ul class="rb-prog-list is-free">
+          <li>Sharing pengalaman langsung dari praktisi</li>
+          <li>Belajar dasar &amp; realita bisnis kontraktor</li>
+          <li>Bangun relasi &amp; networking antar pelaku usaha</li>
+        </ul>
+        <a class="rb-prog-cta is-free" href="#kegiatan">Lihat Jadwal Batch ↓</a>
+      </article>
+
+      <article class="rb-prog-card">
+        <div class="rb-prog-head">
+          <span class="rb-prog-badge">1-on-1 Privat</span>
+          <span class="rb-prog-num">02</span>
+        </div>
+        <h3>Diskusi Privat Apple to Apple</h3>
+        <p class="rb-prog-desc">Konsultasi empat mata langsung bersama Sukirman untuk membedah masalah nyata usaha Anda secara jujur &amp; praktis.</p>
+        <div class="rb-prog-pricebox">
+          <span class="rb-prog-old">Rp5.000.000</span>
+          <span class="rb-prog-price">Rp500.000</span>
+          <span class="rb-prog-note">Sesi konsultasi privat 1-on-1</span>
+        </div>
+        <ul class="rb-prog-list">
+          <li>Bahas RAB, material, tukang, mandor &amp; termin</li>
+          <li>Marketing pemasaran &amp; personal branding</li>
+          <li>No. invoice otomatis &amp; transfer BCA/Mandiri</li>
+        </ul>
+        <a class="rb-prog-cta" href="/diskusi-private">Daftar Diskusi Privat ↗</a>
+      </article>
+
+      <article class="rb-prog-card is-featured">
+        <div class="rb-prog-head">
+          <span class="rb-prog-badge">★ Mentoring Penuh</span>
+          <span class="rb-prog-num">03</span>
+        </div>
+        <h3>Private Class Bisnis Kontraktor</h3>
+        <p class="rb-prog-desc">Belajar, praktik langsung di proyek, dan dibimbing langkah demi langkah sampai bisnis kontraktor bisa jalan mandiri.</p>
+        <div class="rb-prog-pricebox">
+          <span class="rb-prog-old">Rp30.000.000</span>
+          <span class="rb-prog-price">Rp10.000.000</span>
+          <span class="rb-prog-note">Investasi sekali, untuk selamanya</span>
+        </div>
+        <ul class="rb-prog-list">
+          <li>Akses privat kapan pun sesuai kebutuhan</li>
+          <li>Legalitas lengkap kontraktor</li>
+          <li>Bebas buat konten di proyek &amp; kolaborasi</li>
+          <li>Dibimbing sampai bisnis jalan sendiri</li>
+        </ul>
+        <a class="rb-prog-cta is-gold" href="/private-class">Ambil Private Class ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="kegiatan"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Agenda pilihan</div><h2>Sharing Bisnis & Kegiatan<br><span class="gold">Mendatang</span></h2></div><p class="section-intro">Temukan ruang untuk menambah wawasan, memperluas koneksi, dan membawa bisnis ke level berikutnya.</p></div><div id="rb-event-root" class="rb-event-root">
   <div class="rb-event-loading"><span class="rb-spinner"></span><span>Memuat agenda Ruang Bangkit...</span></div>
 </div>
@@ -274,6 +555,7 @@ body.rb-article-open{overflow:hidden}
   </p>
 </div>
     <div class="footer-links">
+      <a href="#program">Program</a>
       <a href="#kegiatan">Kegiatan</a>
       <a href="#galeri">Galeri</a>
       <a href="#artikel">Artikel</a>
