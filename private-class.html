@@ -1280,6 +1280,13 @@
         return Object.assign({ apikey: cfg.supabaseKey }, extra || {});
       }
 
+      function buildShortProofUrl(proofPath) {
+        if (!proofPath) return "";
+        const file = String(proofPath).split("/").pop() || "";
+        const shortId = file.replace(/\.webp$/i, "");
+        return `https://ruangbangkit.pages.dev/bukti?${shortId}`;
+      }
+
       function randomHex(len) {
         const arr = new Uint8Array(Math.ceil(len / 2));
         if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
@@ -1623,6 +1630,7 @@
       function buildWaMessage(recipientLabel) {
         ensureUniqueTransfer();
         const bank = cfg.banks[state.bank] || cfg.banks.bca;
+        const shortProofUrl = state.proofPath ? buildShortProofUrl(state.proofPath) : state.proofUrl;
         return [
           `Halo ${recipientLabel},`,
           `Saya sudah mendaftar & membayar *${cfg.programName}* bersama Pak ${cfg.mentorName}.`,
@@ -1638,7 +1646,7 @@
           `*Kode Unik Transfer:* +${state.uniqueCode}`,
           `*Total Transfer Tepat:* ${fmtRp(state.totalAmount)}`,
           `*File Bukti:* ${state.proofName || "(terlampir di chat)"}`,
-          state.proofUrl ? `*Link Bukti Transfer:* ${state.proofUrl}` : null,
+          shortProofUrl ? `*Link Bukti Transfer:* ${shortProofUrl}` : null,
           ``,
           state.proofUrl
             ? `Bukti transfer sudah tersimpan pada link di atas. Mohon verifikasi mutasi sesuai kode unik *+${state.uniqueCode}* dan info jadwal onboarding Private Class-nya. Terima kasih!`
@@ -1665,14 +1673,15 @@
         document.getElementById("invoiceRows").innerHTML = rows
           .map(([k, v]) => `<div class="inv-row"><span>${k}</span><strong>${String(v).replace(/</g, "&lt;")}</strong></div>`)
           .join("");
-        if (state.proofUrl) {
+        const shortProofUrl = state.proofPath ? buildShortProofUrl(state.proofPath) : state.proofUrl;
+        if (shortProofUrl) {
           document.getElementById("invoiceRows").innerHTML +=
-            `<div class="inv-row"><span>Arsip Bukti (Cloud)</span><strong><a href="${state.proofUrl}" target="_blank" rel="noopener noreferrer" style="color:#0b5aa2;text-decoration:underline">Lihat Bukti Transfer ↗</a></strong></div>`;
+            `<div class="inv-row"><span>Arsip Bukti (Cloud)</span><strong><a href="${shortProofUrl}" target="_blank" rel="noopener noreferrer" style="color:#0b5aa2;text-decoration:underline">Lihat Bukti Transfer ↗</a></strong></div>`;
         }
         document.getElementById("invTotalExact").textContent = fmtRp(state.totalAmount);
         const remBox = document.getElementById("waReminderBox");
-        if (state.proofUrl) {
-          remBox.innerHTML = `<strong>✅ Tersimpan Aman di Cloud:</strong> Bukti transfer (<span>${(state.proofName || "file").replace(/</g, "&lt;")}</span>) sudah terunggah &amp; linknya otomatis masuk ke pesan WhatsApp CS-Admin &amp; Pak Sukirman. <a href="${state.proofUrl}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:700">Lihat bukti ↗</a>`;
+        if (shortProofUrl) {
+          remBox.innerHTML = `<strong>✅ Tersimpan Aman di Cloud:</strong> Bukti transfer (<span>${(state.proofName || "file").replace(/</g, "&lt;")}</span>) sudah terunggah &amp; link pendeknya otomatis masuk ke pesan WhatsApp CS-Admin &amp; Pak Sukirman. <a href="${shortProofUrl}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:700">Lihat bukti ↗</a>`;
         } else {
           remBox.innerHTML = `<strong>📌 Penting:</strong> Saat chat WhatsApp terbuka, jangan lupa <strong>lampirkan foto / PDF bukti transfer</strong> (<span>${(state.proofName || "bukti transfer Anda").replace(/</g, "&lt;")}</span>) langsung di dalam chat.`;
         }
