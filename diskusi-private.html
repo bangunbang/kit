@@ -952,6 +952,14 @@
               </div>
             </div>
 
+            <div id="resumeBanner" style="display:none;margin-bottom:18px;padding:13px 16px;border-radius:14px;background:rgba(232,189,77,0.12);border:1px solid rgba(232,189,77,0.45);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#fef3c7">
+              <span id="resumeText">Ada pendaftaran tertunda.</span>
+              <span style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="copy-btn" id="resumeBtn">Lanjutkan Bayar →</button>
+                <button type="button" class="copy-btn" id="clearResumeBtn" style="border-color:rgba(255,255,255,0.28);background:transparent;color:#e5e7eb">Hapus</button>
+              </span>
+            </div>
+
             <div class="form-err" id="err-1"></div>
             <form class="form-grid" id="regForm" novalidate>
               <div class="field">
@@ -1190,7 +1198,12 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
         if (saved && saved.invoiceNo) {
-          state = Object.assign(state, saved);
+          if (saved.step === 3) {
+            // Sesi sebelumnya sudah selesai -> bersihkan cache agar selalu mulai dari Langkah 1
+            localStorage.removeItem(STORAGE_KEY);
+          } else {
+            state = Object.assign(state, saved);
+          }
         }
       } catch (e) {}
 
@@ -1372,7 +1385,7 @@
         return `RB-ATA-${yy}${mm}${dd}-${rand}`;
       }
 
-      function setStep(n) {
+      function setStep(n, skipSave) {
         state.step = n;
         [1, 2, 3].forEach((i) => {
           const pane = document.getElementById(`pane-${i}`);
@@ -1381,7 +1394,7 @@
           pill.classList.toggle("is-active", i === n);
           pill.classList.toggle("is-done", i < n);
         });
-        saveState();
+        if (!skipSave) saveState();
       }
 
       function showErr(id, msg) {
@@ -1654,7 +1667,12 @@
         document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
       });
 
-      document.getElementById("newRegBtn").addEventListener("click", () => {
+      // Selalu mulai bersih dari Langkah 1 (isi data diri), jangan otomatis loncat ke Step 2/3
+      const resumeBanner = document.getElementById("resumeBanner");
+      const hasPendingOrder = Boolean(state.invoiceNo && state.step === 2);
+      const savedPendingSnapshot = hasPendingOrder ? Object.assign({}, state) : null;
+
+      function resetAllToFresh() {
         pendingProofBlob = null;
         state = {
           step: 1, invoiceNo: "", uniqueCode: 0, totalAmount: 0, orderSaved: false, createdAt: "", name: "", phone: "", address: "",
@@ -1665,19 +1683,44 @@
         proofInput.value = "";
         proofPreview.classList.remove("is-show");
         document.getElementById("paidConfirm").checked = false;
+        selectBank("bca");
+        if (resumeBanner) resumeBanner.style.display = "none";
         setStep(1);
+      }
+
+      document.getElementById("newRegBtn").addEventListener("click", () => {
+        resetAllToFresh();
         document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
       });
 
-      // Keep step clean on reload
-      if (state.invoiceNo && state.step === 2) {
-        document.getElementById("payInvNum").textContent = state.invoiceNo;
-        renderTransferSummary();
-        setStep(2);
-      } else if (state.invoiceNo && state.step === 3 && state.proofName) {
-        renderTransferSummary();
-        renderInvoiceStep();
-        setStep(3);
+      // Default selalu tampil Langkah 1 dengan form kosong bersih; tampilkan opsi lanjutkan bila ada order tertunda
+      document.getElementById("regForm").reset();
+      state = {
+        step: 1, invoiceNo: "", uniqueCode: 0, totalAmount: 0, orderSaved: false, createdAt: "", name: "", phone: "", address: "",
+        topic: "Harga & RAB", note: "", bank: "bca", proofName: "", proofSize: "", proofPath: "", proofUrl: ""
+      };
+      setStep(1, true);
+      if (hasPendingOrder && savedPendingSnapshot && resumeBanner) {
+        resumeBanner.style.display = "flex";
+        document.getElementById("resumeText").innerHTML =
+          `Ada pendaftaran belum selesai: <strong>${savedPendingSnapshot.invoiceNo}</strong> (${savedPendingSnapshot.name} · <strong>${fmtRp(savedPendingSnapshot.totalAmount || (Number(cfg.promoPrice) + Number(savedPendingSnapshot.uniqueCode || 0)))}</strong>)`;
+        document.getElementById("resumeBtn").addEventListener("click", () => {
+          state = Object.assign({}, savedPendingSnapshot);
+          document.getElementById("cfName").value = state.name || "";
+          document.getElementById("cfPhone").value = state.phone || "";
+          document.getElementById("cfAddress").value = state.address || "";
+          document.getElementById("cfTopic").value = state.topic || "Harga & RAB";
+          document.getElementById("cfNote").value = state.note || "";
+          selectBank(state.bank || "bca");
+          document.getElementById("payInvNum").textContent = state.invoiceNo;
+          renderTransferSummary();
+          resumeBanner.style.display = "none";
+          setStep(2);
+          document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
+        });
+        document.getElementById("clearResumeBtn").addEventListener("click", () => {
+          resetAllToFresh();
+        });
       }
     })();
   </script>
