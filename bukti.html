@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bukti Transfer — Ruang Bangkit</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ruang Bangkit" />
+  <meta property="og:title" content="Bukti Transfer — Ruang Bangkit" />
+  <meta property="og:description" content="Dokumen verifikasi pembayaran resmi program Ruang Bangkit." />
+  <meta name="theme-color" content="#111315" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111315;
+      --card: #181b1e;
+      --gold: #e8bd4d;
+      --text: #f7f7f5;
+      --muted: #b7bec4;
+      --line: rgba(232, 189, 77, 0.28);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(600px 340px at 85% 0%, rgba(232, 189, 77, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+    }
+    .shell {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img { height: 38px; width: auto; border-radius: 6px; }
+    .brand span { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand strong { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .brand small { font-size: 11px; color: var(--gold); font-weight: 700; }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #141517;
+      background: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .card {
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .meta-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #101214;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .meta-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+    .meta-item strong {
+      font-size: 15px;
+      color: var(--gold);
+      word-break: break-all;
+    }
+    .viewer {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d0f11;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .viewer img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+    .viewer iframe {
+      width: 100%;
+      height: 72vh;
+      border: 0;
+      background: #fff;
+    }
+    .state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .state strong { color: #fff; display: block; font-size: 16px; margin-bottom: 6px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 200px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #141517; }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+    .note {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: #8f98a1;
+    }
+    @media (max-width: 600px) {
+      .meta { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo-ruang-bangkit.webp" alt="Logo Ruang Bangkit" />
+        <span>
+          <strong>Ruang Bangkit</strong>
+          <small>Verifikasi Bukti Transfer</small>
+        </span>
+      </a>
+      <span class="badge">Dokumen Privat</span>
+    </header>
+
+    <main class="card">
+      <div class="meta">
+        <div class="meta-item">
+          <small>Nomor Invoice</small>
+          <strong id="invText">-</strong>
+        </div>
+        <div class="meta-item">
+          <small>Program</small>
+          <strong id="progText" style="color:#fff">-</strong>
+        </div>
+      </div>
+
+      <div class="viewer" id="viewer">
+        <div class="state">Memuat bukti transfer...</div>
+      </div>
+
+      <div class="actions" id="actions" style="display:none">
+        <a href="#" id="openFullBtn" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Buka Ukuran Penuh ↗</a>
+        <a href="#" id="downloadBtn" download class="btn btn-outline">Unduh Bukti ↓</a>
+      </div>
+
+      <p class="note">Halaman ini bersifat privat untuk verifikasi admin Ruang Bangkit &amp; tidak terindeks mesin pencari.</p>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://kxnmufgjipuvlgszcprp.supabase.co";
+      const BUCKET = "rb-bukti-bayar";
+
+      // Format URL didukung:
+      // 1) /bukti?RB-ATA-261231-4333-be2ff28c89         (default .webp)
+      // 2) /bukti?RB-PC-261231-3558-60d8dd4602.pdf      (ekstensi custom)
+      // 3) /bukti?f=RB-ATA-261231-4333-be2ff28c89       (param f)
+      // 4) /bukti/RB-ATA-261231-4333-be2ff28c89         (rewrite path)
+      const params = new URLSearchParams(window.location.search);
+      let rawId = params.get("f") || params.get("id") || "";
+      if (!rawId && window.location.search.startsWith("?") && !window.location.search.includes("=")) {
+        rawId = decodeURIComponent(window.location.search.slice(1));
+      }
+      if (!rawId) {
+        const m = window.location.pathname.match(/\/bukti\/([^/]+)$/i);
+        if (m) rawId = decodeURIComponent(m[1]);
+      }
+      rawId = String(rawId || "").trim();
+
+      const viewer = document.getElementById("viewer");
+      const invText = document.getElementById("invText");
+      const progText = document.getElementById("progText");
+      const actions = document.getElementById("actions");
+      const openFullBtn = document.getElementById("openFullBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      // Validasi format ketat agar tidak bisa path traversal
+      const match = rawId.match(/^(RB-(ATA|PC)-\d{6}-\d{4})-([a-f0-9]{6,16})(?:\.(webp|jpg|jpeg|png|pdf))?$/i);
+      if (!match) {
+        viewer.innerHTML = `<div class="state"><strong>Link bukti transfer tidak valid</strong>Pastikan Anda membuka link lengkap yang dikirim peserta melalui WhatsApp.</div>`;
+        return;
+      }
+
+      const invoiceNo = match[1].toUpperCase();
+      const typeCode = match[2].toUpperCase();
+      const token = match[3].toLowerCase();
+      const ext = (match[4] || "webp").toLowerCase();
+      const folder = typeCode === "PC" ? "private-class" : "diskusi-private";
+      const programLabel = typeCode === "PC"
+        ? "Private Class Bisnis Kontraktor"
+        : "Diskusi Privat Apple to Apple";
+
+      const fileName = `${invoiceNo}-${token}.${ext}`;
+      const fileUrl = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/bukti/${folder}/${fileName}`;
+
+      document.title = `Bukti ${invoiceNo} — Ruang Bangkit`;
+      invText.textContent = invoiceNo;
+      progText.textContent = programLabel;
+      openFullBtn.href = fileUrl;
+      downloadBtn.href = fileUrl;
+      downloadBtn.download = fileName;
+
+      if (ext === "pdf") {
+        viewer.innerHTML = `<iframe src="${fileUrl}" title="Bukti Transfer ${invoiceNo}"></iframe>`;
+        actions.style.display = "flex";
+      } else {
+        const img = new Image();
+        img.alt = `Bukti Transfer ${invoiceNo}`;
+        img.onload = function () {
+          viewer.innerHTML = "";
+          viewer.appendChild(img);
+          actions.style.display = "flex";
+        };
+        img.onerror = function () {
+          viewer.innerHTML = `<div class="state"><strong>Bukti transfer tidak ditemukan</strong>File mungkin sudah dihapus admin atau link kurang lengkap.</div>`;
+        };
+        img.src = fileUrl;
+      }
+    })();
+  </script>
+</body>
+</html>
