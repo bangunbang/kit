@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Class Bisnis Kontraktor — Ruang Bangkit × Sukirman</title>
+  <meta name="description" content="Private Class &amp; Mentoring Bisnis Kontraktor bersama Ruang Bangkit: belajar, praktik langsung di proyek, dukungan legalitas, kolaborasi proyek, dan dibimbing sampai mandiri. Investasi Rp10.000.000 sekali untuk selamanya." />
+  <link rel="canonical" href="https://ruangbangkit.pages.dev/private-class" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ruang Bangkit" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://ruangbangkit.pages.dev/private-class" />
+  <meta property="og:title" content="Private Class Bisnis Kontraktor — Ruang Bangkit × Sukirman" />
+  <meta property="og:description" content="Mau punya bisnis kontraktor yang bisa jalan mandiri? Akses privat kapan pun, legalitas lengkap, bebas buat konten di proyek &amp; dibimbing sampai mandiri. Rp10.000.000 sekali selamanya." />
+  <meta property="og:image" content="https://ruangbangkit.pages.dev/assets/images/og-private-class.jpg" />
+  <meta property="og:image:secure_url" content="https://ruangbangkit.pages.dev/assets/images/og-private-class.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Private Class Bisnis Kontraktor — Ruang Bangkit bersama Sukirman" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Private Class Bisnis Kontraktor — Ruang Bangkit × Sukirman" />
+  <meta name="twitter:description" content="Belajar, praktik di proyek, dukungan legalitas, kolaborasi proyek &amp; dibimbing sampai mandiri. Investasi Rp10.000.000 sekali untuk selamanya." />
+  <meta name="twitter:image" content="https://ruangbangkit.pages.dev/assets/images/og-private-class.jpg" />
+  <meta name="twitter:image:alt" content="Private Class Bisnis Kontraktor — Ruang Bangkit" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111315;
+      --bg-card: #181b1e;
+      --bg-soft: #1f2327;
+      --gold: #e8bd4d;
+      --gold-dark: #c99a26;
+      --cream: #f5efe4;
+      --text: #f7f7f5;
+      --muted: #b7bec4;
+      --ink: #17191b;
+      --ink-muted: #525960;
+      --line: rgba(232, 189, 77, 0.28);
+      --line-soft: rgba(255, 255, 255, 0.12);
+      --ok: #22c55e;
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: var(--gold);
+      color: #141517;
+      box-shadow: 0 10px 26px rgba(232, 189, 77, 0.26);
+    }
+    .btn-gold:hover { background: #f2cb65; box-shadow: 0 14px 32px rgba(232, 189, 77, 0.38); }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-wa {
+      background: #1ca854;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(28, 168, 84, 0.28);
+    }
+    .btn-wa:hover { background: #169148; }
+
+    /* Navbar */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(17, 19, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .nav-brand img { height: 40px; width: auto; border-radius: 6px; }
+    .nav-brand span { display: flex; flex-direction: column; line-height: 1.15; }
+    .nav-brand strong { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+    .nav-brand small { font-size: 11px; color: var(--gold); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: #d5dbe0; font-weight: 600; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { padding: 10px 18px; font-size: 13px; white-space: nowrap; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 58px 0 68px;
+      overflow: hidden;
+      background:
+        radial-gradient(640px 380px at 82% 24%, rgba(232, 189, 77, 0.16), transparent 62%),
+        radial-gradient(500px 320px at 14% 78%, rgba(232, 189, 77, 0.08), transparent 65%),
+        var(--bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(232, 189, 77, 0.1);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 5.2vw, 54px);
+      line-height: 1.09;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 span { color: var(--gold); display: block; }
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      color: #d2d7dc;
+      max-width: 540px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .price-old {
+      position: relative;
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-weight: 700;
+      color: #b4bcc4;
+    }
+    .price-old::before,
+    .price-old::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      height: 3.5px;
+      background: #ef4444;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+    }
+    .price-old::before { transform: translateY(-50%) rotate(-10deg); }
+    .price-old::after { transform: translateY(-50%) rotate(10deg); }
+    .price-new {
+      font-size: clamp(34px, 4.6vw, 48px);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .price-note {
+      margin: 0 0 24px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e6ea;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-trust strong { color: #fff; }
+
+    /* Hero group photo card */
+    .photo-card {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--gold);
+      border: 2px solid var(--gold);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.52);
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 1200 / 1060;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .photo-meta {
+      padding: 15px 18px;
+      background: var(--gold);
+      color: #141517;
+      text-align: center;
+    }
+    .photo-meta h2 { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .photo-meta p { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: #2b2c2e; }
+
+    /* Quote strip */
+    .quote-strip {
+      padding: 28px 0;
+      background: #171a1d;
+      border-top: 1px solid rgba(232, 189, 77, 0.16);
+      border-bottom: 1px solid rgba(232, 189, 77, 0.16);
+      text-align: center;
+    }
+    .quote-strip blockquote {
+      margin: 0 auto;
+      max-width: 780px;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.4;
+    }
+
+    /* Cream band: Cocok untuk Anda */
+    .cream-band {
+      padding: 68px 0;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .band-title {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .band-sub { margin: 0 0 32px; color: var(--ink-muted); font-size: 15.5px; max-width: 680px; }
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .fit-card {
+      padding: 26px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid rgba(23, 25, 27, 0.08);
+      box-shadow: 0 12px 30px rgba(23, 25, 27, 0.06);
+    }
+    .fit-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #141517;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .fit-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+    .fit-card p { margin: 0; font-size: 14.5px; color: var(--ink-muted); }
+
+    /* Dark band: 5 Benefit */
+    .dark-band { padding: 72px 0; background: var(--bg); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .benefit-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .benefit-card.is-wide { grid-column: 1 / -1; }
+    .benefit-num {
+      flex: 0 0 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: #141517;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .benefit-card h3 { margin: 0 0 5px; font-size: 18px; font-weight: 800; color: var(--gold); }
+    .benefit-card p { margin: 0; font-size: 14.5px; color: #cfd5da; }
+
+    /* Step-up / Social proof band */
+    .proof-band {
+      padding: 70px 0;
+      background: #16191c;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 38px;
+      align-items: center;
+    }
+    .proof-photo {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(232, 189, 77, 0.55);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+    }
+    .proof-photo img { width: 100%; height: auto; display: block; }
+    .proof-copy p { font-size: 16px; color: #d5dbe0; margin: 0 0 18px; }
+    .proof-quote {
+      padding: 18px 20px;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      background: rgba(232, 189, 77, 0.08);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+
+    /* Gold info band: Cara ikut */
+    .gold-band {
+      padding: 60px 0;
+      background: var(--gold);
+      color: #141517;
+    }
+    .steps-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .step-info-card {
+      padding: 22px;
+      border-radius: var(--radius);
+      background: rgba(20, 21, 23, 0.08);
+      border: 1px solid rgba(20, 21, 23, 0.14);
+    }
+    .step-info-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+    .step-info-card p { margin: 0; font-size: 14px; color: #242628; }
+
+    /* Investment + 3-Step Checkout */
+    .booking-band {
+      padding: 76px 0;
+      background: linear-gradient(180deg, #16191c 0%, #111315 100%);
+    }
+    .booking-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+    .booking-head h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); font-weight: 800; }
+    .booking-head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .invest-box {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--gold);
+      text-align: center;
+    }
+    .invest-box .price-row { justify-content: center; margin-bottom: 6px; }
+    .invest-box small { display: block; color: #d5dbe0; font-size: 13.5px; font-weight: 600; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto 26px;
+    }
+    .step-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9ca4ad;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .step-pill b {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .step-pill.is-active { border-color: var(--gold); color: #fff; background: rgba(232, 189, 77, 0.12); }
+    .step-pill.is-active b { background: var(--gold); color: #141517; }
+    .step-pill.is-done { border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .step-pill.is-done b { background: var(--ok); color: #0b1910; }
+
+    .checkout-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 30px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .step-pane { display: none; }
+    .step-pane.is-active { display: block; }
+    .pane-title { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+    .pane-sub { margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(232, 189, 77, 0.1);
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .summary-strip small { display: block; font-size: 12px; color: #e9d9ab; }
+    .summary-strip strong { font-size: 19px; color: #fff; }
+
+    .form-grid { display: grid; gap: 16px; }
+    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e6eaee;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #101214;
+      color: #fff;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232, 189, 77, 0.18);
+    }
+
+    /* Step 2 Payment */
+    .inv-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .inv-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #101214;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .inv-chip small { display: block; font-size: 11px; color: #9ea7b0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .inv-chip strong { font-size: 15px; color: var(--gold); letter-spacing: 0.02em; }
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 189, 77, 0.45);
+      background: rgba(232, 189, 77, 0.14);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--gold); color: #141517; }
+    .copy-btn.is-copied { background: var(--ok); border-color: var(--ok); color: #07190d; }
+
+    .bank-notice {
+      display: none;
+      margin-bottom: 16px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .bank-notice.is-show { display: block; }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .bank-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: #101214;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .bank-card.is-selected {
+      border-color: var(--gold);
+      background: rgba(232, 189, 77, 0.08);
+    }
+    .bank-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bank-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+    .bank-bca { background: #0b5aa2; }
+    .bank-mandiri { background: #1e3a8a; }
+    .bank-pick { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .bank-card.is-selected .bank-pick { color: var(--gold); }
+    .bank-num {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+    .bank-holder { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .bank-card .copy-btn { width: 100%; }
+
+    .upload-box {
+      display: block;
+      width: 100%;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(232, 189, 77, 0.45);
+      background: rgba(232, 189, 77, 0.05);
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .upload-box:hover { background: rgba(232, 189, 77, 0.1); border-color: var(--gold); }
+    .upload-box input { display: none; }
+    .upload-box strong { display: block; font-size: 14.5px; color: #fff; margin-bottom: 4px; }
+    .upload-box small { color: var(--muted); font-size: 12.5px; }
+    .proof-preview {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #101214;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    .proof-preview.is-show { display: flex; }
+    .proof-preview img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .proof-file-ico {
+      width: 58px; height: 58px; border-radius: 10px; background: rgba(232, 189, 77, 0.18);
+      color: var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
+    }
+    .proof-preview .pp-meta { min-width: 0; flex: 1; }
+    .proof-preview .pp-meta strong { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .proof-preview .pp-meta small { color: #86efac; }
+
+    .confirm-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #101214;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      color: #dde3e8;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .confirm-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold); flex-shrink: 0; }
+
+    .form-err {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fecaca;
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+    }
+    .form-err.is-show { display: block; }
+    .pane-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pane-actions .btn-main { flex: 1 1 260px; }
+
+    /* Step 3 Invoice */
+    .invoice-card {
+      padding: 24px;
+      border-radius: 18px;
+      background: #fff;
+      color: #16181a;
+      margin-bottom: 18px;
+      border-top: 6px solid var(--gold);
+    }
+    .inv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 14px;
+    }
+    .inv-top h3 { margin: 0; font-size: 20px; font-weight: 800; }
+    .inv-status {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .inv-rows { display: grid; gap: 8px; font-size: 13.5px; }
+    .inv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .inv-row span { color: #5b636b; }
+    .inv-row strong { text-align: right; color: #111315; }
+    .inv-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .wa-reminder {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      color: #bbf7d0;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .wa-actions { display: grid; gap: 10px; }
+    .wa-actions .btn { width: 100%; }
+
+    /* Footer */
+    .footer-band {
+      padding: 64px 0 42px;
+      background: var(--bg);
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-band h2 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; }
+    .footer-addr { margin: 0 auto 18px; max-width: 520px; font-size: 14.5px; color: var(--muted); }
+    .footer-contacts { display: grid; gap: 6px; margin-bottom: 22px; font-size: 16px; color: #e6eaee; }
+    .footer-contacts strong { color: var(--gold); }
+    .footer-copy { margin-top: 32px; font-size: 12px; color: #7e8790; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .proof-grid { grid-template-columns: 1fr; }
+      .fit-grid, .steps-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(var(--max), calc(100% - 26px)); }
+      .nav-brand span { display: none; }
+      .nav-brand img { height: 34px; }
+      .nav-cta { padding: 8px 14px; font-size: 12px; }
+      .checkout-shell { padding: 22px 16px; }
+      .fit-grid, .steps-info-grid, .form-row-2, .bank-grid, .inv-bar { grid-template-columns: 1fr; }
+      .stepper { gap: 6px; }
+      .step-pill { flex-direction: column; gap: 4px; padding: 9px 6px; font-size: 11px; }
+      .hero { padding: 36px 0 48px; }
+    }
+
+    @media print {
+      .site-nav, .hero, .quote-strip, .cream-band, .dark-band, .proof-band, .gold-band, .booking-head, .invest-box, .stepper, .wa-reminder, .wa-actions, .footer-band { display: none !important; }
+      body, .booking-band, .checkout-shell { background: #fff !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+      #pane-3 { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========= CONFIG REKENING & WHATSAPP (EDIT DI SINI SAJA) ========= -->
+  <script>
+    window.PC_CONFIG = {
+      programName: "Private Class & Mentoring Bisnis Kontraktor",
+      mentorName: "Sukirman",
+      mentorRole: "Owner & CEO Alusindo Contractor",
+      normalPrice: 30000000,
+      promoPrice: 10000000,
+      // Nomor WA tujuan konfirmasi pembayaran & jadwal
+      csAdminWa: "6281297666500",
+      csAdminDisplay: "0812-9766-6500",
+      mentorWa: "6281315953328",
+      mentorDisplay: "0813-1595-3328",
+      // Ganti nomor rekening BCA & Mandiri + nama pemilik di bawah ini:
+      accountHolder: "A/N Sukirman (Isi Nama Resmi Rekening)",
+      banks: {
+        bca: {
+          code: "BCA",
+          label: "Bank BCA",
+          number: "ISI NO REK BCA",      // contoh: "1234567890"
+          holder: "A/N Sukirman"
+        },
+        mandiri: {
+          code: "MANDIRI",
+          label: "Bank Mandiri",
+          number: "ISI NO REK MANDIRI",  // contoh: "1230001234567"
+          holder: "A/N Sukirman"
+        }
+      }
+    };
+  </script>
+
+  <!-- NAVBAR -->
+  <header class="site-nav">
+    <div class="wrap nav-row">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/images/logo-ruang-bangkit.webp" alt="Logo Ruang Bangkit" />
+        <span>
+          <strong>Ruang Bangkit</strong>
+          <small>Private Class Kontraktor</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#cocok">Untuk Siapa</a>
+        <a href="#fasilitas">Yang Didapat</a>
+        <a href="#bukti">Suasana Kelas</a>
+        <a href="#daftar">Investasi &amp; Daftar</a>
+      </nav>
+      <a href="#daftar" class="btn btn-gold nav-cta">Daftar Rp10jt ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-kicker">✦ Ruang Bangkit · Bantu kamu jadi pengusaha yang bener</span>
+          <h1>Mau punya bisnis kontraktor <span>yang bisa jalan mandiri?</span></h1>
+          <p class="hero-lead">Private Class &amp; Mentoring Bisnis Kontraktor: belajar, praktik langsung di proyek, dan dibimbing langkah demi langkah sampai bisnis Anda bisa jalan sendiri.</p>
+          <div class="price-row">
+            <span class="price-old">Rp30.000.000</span>
+            <span class="price-new">Rp10.000.000</span>
+          </div>
+          <p class="price-note">Investasi sekali, untuk selamanya</p>
+          <div class="hero-actions">
+            <a href="#daftar" class="btn btn-gold">Ambil Kelas Sekarang ↓</a>
+            <a href="https://wa.me/6281297666500?text=Halo%20CS-Admin%20Ruang%20Bangkit%2C%20saya%20ingin%20tanya%20detail%20Private%20Class%20Bisnis%20Kontraktor%20(Rp10.000.000)." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Daftar via WhatsApp ↗</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ <strong>Akses Privat Kapan Pun</strong></span>
+            <span>✓ <strong>Legalitas Lengkap</strong></span>
+            <span>✓ <strong>Kolaborasi Proyek</strong></span>
+          </div>
+        </div>
+
+        <aside class="photo-card">
+          <img src="assets/images/private-class-batch-1.webp" alt="Suasana kelas & mentoring bisnis kontraktor Ruang Bangkit bersama Sukirman" />
+          <div class="photo-meta">
+            <h2>Mentoring &amp; Proyek Nyata</h2>
+            <p>Bersama Sukirman · Ruang Bangkit</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- QUOTE 1 -->
+    <section class="quote-strip">
+      <div class="wrap">
+        <blockquote>“Satu tindakan lebih berharga daripada seribu satu rencana yang hanya dipikirkan.”</blockquote>
+      </div>
+    </section>
+
+    <!-- COCOK UNTUK ANDA -->
+    <section class="cream-band" id="cocok">
+      <div class="wrap">
+        <h2 class="band-title">Cocok untuk Anda yang…</h2>
+        <p class="band-sub">Dirancang untuk calon kontraktor maupun pelaku usaha yang ingin membangun sistem, legalitas, dan relasi proyek nyata tanpa harus menebak-nebak sendirian.</p>
+        <div class="fit-grid">
+          <article class="fit-card">
+            <span class="fit-num">1</span>
+            <h3>Baru Mau Mulai</h3>
+            <p>Ingin memulai usaha kontraktor tapi masih bingung harus melangkah dari mana.</p>
+          </article>
+          <article class="fit-card">
+            <span class="fit-num">2</span>
+            <h3>Sudah Jalan, Butuh Sistem</h3>
+            <p>Usaha sudah berjalan, tetapi butuh dukungan legalitas dan sistem yang lebih rapi.</p>
+          </article>
+          <article class="fit-card">
+            <span class="fit-num">3</span>
+            <h3>Butuh Relasi &amp; Proyek Nyata</h3>
+            <p>Ingin mendapatkan jaringan relasi dan pengalaman langsung di lapangan proyek nyata.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 BENEFITS -->
+    <section class="dark-band" id="fasilitas">
+      <div class="wrap">
+        <h2 class="band-title">Yang Anda dapatkan</h2>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-num">1</span>
+            <div>
+              <h3>Akses privat kapan pun</h3>
+              <p>Konsultasi dan belajar secara privat sesuai kebutuhan usaha Anda.</p>
+            </div>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-num">2</span>
+            <div>
+              <h3>Legalitas lengkap kontraktor</h3>
+              <p>Dukungan legalitas untuk menjalankan usaha kontraktor secara resmi dan percaya diri.</p>
+            </div>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-num">3</span>
+            <div>
+              <h3>Bebas buat konten di proyek Ruang Bangkit</h3>
+              <p>Bangun personal branding dan kepercayaan klien langsung dari lokasi proyek.</p>
+            </div>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-num">4</span>
+            <div>
+              <h3>Kolaborasi kerja sama proyek</h3>
+              <p>Peluang nyata mengerjakan proyek bersama jaringan Ruang Bangkit.</p>
+            </div>
+          </article>
+          <article class="benefit-card is-wide">
+            <span class="benefit-num">5</span>
+            <div>
+              <h3>Dibimbing sampai mandiri</h3>
+              <p>Pendampingan langkah demi langkah sampai bisnis kontraktor Anda bisa berjalan sendiri.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAATNYA AMBIL LANGKAH -->
+    <section class="proof-band" id="bukti">
+      <div class="wrap proof-grid">
+        <div class="proof-photo">
+          <img src="assets/images/private-class-batch-2.webp" alt="Dokumentasi peserta mentoring bersama Ruang Bangkit" />
+        </div>
+        <div class="proof-copy">
+          <h2 class="band-title">Saatnya kamu <span style="color:var(--gold)">ambil langkah</span></h2>
+          <p>Ilmu bisa dicari, tapi pendamping dan lingkungan yang tepat bikin langkahmu lebih terarah. Jangan jalan sendirian. Mulai, praktik, dan bertumbuh bareng Ruang Bangkit.</p>
+          <div class="proof-quote">“Masa depan milik mereka yang mempersiapkannya hari ini.”</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a href="#daftar" class="btn btn-gold">Ambil Kelas Sekarang ↓</a>
+            <a href="/diskusi-private" class="btn btn-outline">Mau coba Diskusi 1-on-1 dulu? →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA DAFTAR -->
+    <section class="gold-band">
+      <div class="wrap">
+        <h2 class="band-title">Alur pendaftaran</h2>
+        <div class="steps-info-grid">
+          <article class="step-info-card">
+            <h3>1. Isi Data Diri</h3>
+            <p>Masukkan nama lengkap, nomor WhatsApp, domisili, dan kondisi bisnis Anda saat ini.</p>
+          </article>
+          <article class="step-info-card">
+            <h3>2. Transfer &amp; Bukti Bayar</h3>
+            <p>Salin rekening BCA atau Mandiri, transfer Rp10.000.000, lalu unggah bukti transfer.</p>
+          </article>
+          <article class="step-info-card">
+            <h3>3. Invoice &amp; Mulai Mentoring</h3>
+            <p>Terima nomor invoice, kirim konfirmasi ke WA CS-Admin, dan mulai pendampingan privat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTASI & CHECKOUT 3-STEP -->
+    <section class="booking-band" id="daftar">
+      <div class="wrap">
+        <div class="booking-head">
+          <h2>Investasi <span style="color:var(--gold)">Private Class</span></h2>
+          <p>Isi data pendaftaran untuk membuat invoice otomatis, melihat rekening BCA/Mandiri, dan mengonfirmasi ke WhatsApp CS-Admin.</p>
+        </div>
+
+        <div class="invest-box">
+          <div class="price-row">
+            <span class="price-old">Rp30.000.000</span>
+            <span class="price-new">Rp10.000.000</span>
+          </div>
+          <small>Investasi sekali, untuk selamanya · Termasuk 5 fasilitas penuh di atas</small>
+        </div>
+
+        <div class="stepper" role="tablist" aria-label="Tahapan Pendaftaran">
+          <div class="step-pill is-active" id="pill-1"><b>1</b><span>Data Diri</span></div>
+          <div class="step-pill" id="pill-2"><b>2</b><span>Transfer &amp; Bukti</span></div>
+          <div class="step-pill" id="pill-3"><b>3</b><span>Invoice &amp; WA</span></div>
+        </div>
+
+        <div class="checkout-shell">
+          <!-- STEP 1: FORM DATA DIRI -->
+          <div class="step-pane is-active" id="pane-1">
+            <h3 class="pane-title">Langkah 1 — Data Pendaftar</h3>
+            <p class="pane-sub">Data ini akan tercantum otomatis di invoice &amp; pesan konfirmasi WhatsApp Anda.</p>
+
+            <div class="summary-strip">
+              <div>
+                <small>Program Dipilih</small>
+                <strong style="font-size:17px">Private Class &amp; Mentoring Bisnis Kontraktor</strong>
+              </div>
+              <div style="text-align:right">
+                <small>Biaya Investasi</small>
+                <strong style="color:var(--gold)">Rp10.000.000</strong>
+              </div>
+            </div>
+
+            <div class="form-err" id="err-1"></div>
+            <form class="form-grid" id="regForm" novalidate>
+              <div class="field">
+                <label for="cfName">Nama Lengkap *</label>
+                <input type="text" id="cfName" placeholder="Contoh: Budi Santoso" required />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="cfPhone">No. WhatsApp Aktif *</label>
+                  <input type="tel" id="cfPhone" placeholder="Contoh: 0812xxxxxxxx" required />
+                </div>
+                <div class="field">
+                  <label for="cfStage">Kondisi Usaha Saat Ini</label>
+                  <select id="cfStage">
+                    <option value="Baru mau mulai usaha kontraktor">Baru mau mulai usaha kontraktor</option>
+                    <option value="Sudah jalan, butuh legalitas & sistem">Sudah jalan, butuh legalitas &amp; sistem</option>
+                    <option value="Punya tim, ingin scale & kolaborasi proyek">Punya tim, ingin scale &amp; kolaborasi proyek</option>
+                    <option value="Bisnis terkait properti / arsitektur / interior">Bisnis terkait properti / arsitektur / interior</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfAddress">Alamat / Kota Domisili *</label>
+                <textarea id="cfAddress" placeholder="Contoh: Jl. Melati No. 10, Cipondoh, Kota Tangerang" required></textarea>
+              </div>
+              <div class="field">
+                <label for="cfNote">Target / Pertanyaan Awal (Opsional)</label>
+                <textarea id="cfNote" placeholder="Contoh: Ingin setup legalitas CV/PT, mulai bikin konten proyek, dan dapat bimbingan RAB & lapangan."></textarea>
+              </div>
+              <div class="pane-actions">
+                <button type="submit" class="btn btn-gold btn-main" style="padding:15px">Daftar &amp; Lihat Rekening Pembayaran →</button>
+                <a href="https://wa.me/6281297666500?text=Halo%20CS-Admin%20Ruang%20Bangkit%2C%20saya%20mau%20konsultasi%20dulu%20sebelum%20ambil%20Private%20Class%20(Rp10.000.000)." target="_blank" rel="noopener noreferrer" class="btn btn-wa">Tanya via WA ↗</a>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: PAYMENT & PROOF UPLOAD -->
+          <div class="step-pane" id="pane-2">
+            <h3 class="pane-title">Langkah 2 — Pembayaran &amp; Upload Bukti</h3>
+            <p class="pane-sub">Pilih bank tujuan (BCA atau Mandiri), salin nomor rekening, lalu unggah bukti transfer Anda.</p>
+
+            <div class="inv-bar">
+              <div class="inv-chip">
+                <div>
+                  <small>Nomor Invoice</small>
+                  <strong id="payInvNum">RB-PC-0000</strong>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="payInvNum">Salin</button>
+              </div>
+              <div class="inv-chip">
+                <div>
+                  <small>Total Transfer</small>
+                  <strong>Rp10.000.000</strong>
+                </div>
+                <button type="button" class="copy-btn" data-copy-raw="10000000">Salin Nominal</button>
+              </div>
+            </div>
+
+            <div class="bank-notice" id="bankNotice">
+              ⚠️ <strong>Catatan Admin:</strong> Nomor rekening BCA &amp; Mandiri masih placeholder. Ganti nilainya di blok <code>window.PC_CONFIG</code> bagian atas file <code>private-class.html</code> sebelum dibagikan ke publik.
+            </div>
+
+            <div class="bank-grid" id="bankGrid">
+              <div class="bank-card is-selected" data-bank="bca" role="button" tabindex="0">
+                <div class="bank-head">
+                  <span class="bank-badge bank-bca">BCA</span>
+                  <span class="bank-pick">● Dipilih</span>
+                </div>
+                <div class="bank-num" id="bcaNum">ISI NO REK BCA</div>
+                <div class="bank-holder" id="bcaHolder">A/N Sukirman</div>
+                <button type="button" class="copy-btn" id="copyBcaBtn">Salin No. Rek BCA</button>
+              </div>
+              <div class="bank-card" data-bank="mandiri" role="button" tabindex="0">
+                <div class="bank-head">
+                  <span class="bank-badge bank-mandiri">MANDIRI</span>
+                  <span class="bank-pick">○ Pilih Bank</span>
+                </div>
+                <div class="bank-num" id="mandiriNum">ISI NO REK MANDIRI</div>
+                <div class="bank-holder" id="mandiriHolder">A/N Sukirman</div>
+                <button type="button" class="copy-btn" id="copyMandiriBtn">Salin No. Rek Mandiri</button>
+              </div>
+            </div>
+
+            <div class="form-err" id="err-2"></div>
+
+            <label class="upload-box" for="proofFile">
+              <input type="file" id="proofFile" accept="image/*,.pdf" />
+              <strong>📤 Klik untuk Upload Bukti Transfer *</strong>
+              <small>Format JPG, PNG, WebP, atau PDF (maks. 10 MB)</small>
+              <div class="proof-preview" id="proofPreview">
+                <img id="proofThumb" src="" alt="Preview bukti bayar" style="display:none" />
+                <div class="proof-file-ico" id="proofPdfIco" style="display:none">PDF</div>
+                <div class="pp-meta">
+                  <strong id="proofFileName">nama-file.jpg</strong>
+                  <small id="proofFileSize">Siap dikonfirmasi ke WhatsApp</small>
+                </div>
+                <span style="font-size:12px;color:var(--gold);font-weight:700">Ganti</span>
+              </div>
+            </label>
+
+            <label class="confirm-check">
+              <input type="checkbox" id="paidConfirm" />
+              <span>Saya menyatakan sudah mentransfer sebesar <strong>Rp10.000.000</strong> ke rekening yang dipilih di atas.</span>
+            </label>
+
+            <div class="pane-actions">
+              <button type="button" class="btn btn-outline" id="backTo1Btn">← Ubah Data</button>
+              <button type="button" class="btn btn-gold btn-main" id="submitProofBtn">Submit Bukti Bayar &amp; Buat Invoice →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: INVOICE & WA CONFIRMATION -->
+          <div class="step-pane" id="pane-3">
+            <h3 class="pane-title">Langkah 3 — Invoice &amp; Konfirmasi WhatsApp</h3>
+            <p class="pane-sub">Pendaftaran Private Class Anda tercatat! Kirim invoice ini ke WhatsApp CS-Admin untuk verifikasi &amp; aktivasi pendampingan.</p>
+
+            <div class="invoice-card" id="invoiceCard">
+              <div class="inv-top">
+                <div>
+                  <h3>INVOICE PENDAFTARAN</h3>
+                  <small style="color:#5b636b">Private Class · Ruang Bangkit × Sukirman</small>
+                </div>
+                <span class="inv-status">Menunggu Verifikasi</span>
+              </div>
+              <div class="inv-rows" id="invoiceRows"></div>
+              <div class="inv-total">
+                <span>Total Pembayaran</span>
+                <span style="color:#b45309">Rp10.000.000</span>
+              </div>
+            </div>
+
+            <div class="wa-reminder">
+              <strong>📌 Penting:</strong> Saat chat WhatsApp terbuka, jangan lupa <strong>lampirkan foto / PDF bukti transfer</strong> (<span id="reminderFileName">file Anda</span>) langsung di dalam chat agar admin segera memverifikasi pendaftaran &amp; menjadwalkan onboarding Private Class Anda.
+            </div>
+
+            <div class="wa-actions">
+              <a href="#" id="sendCsWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Kirim Invoice &amp; Konfirmasi ke CS-Admin (0812-9766-6500) ↗</a>
+              <a href="#" id="sendMentorWaBtn" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Chat Langsung Pak Sukirman (0813-1595-3328) ↗</a>
+              <div class="pane-actions">
+                <button type="button" class="btn btn-outline" onclick="window.print()" style="flex:1">Cetak / Simpan Invoice</button>
+                <button type="button" class="btn btn-outline" id="newRegBtn" style="flex:1">Daftar Peserta Baru</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-band">
+    <div class="wrap">
+      <h2>Kantor Ruang Bangkit</h2>
+      <p class="footer-addr">Ruko Green Lake City Boulevard, Crown Blk. L No.31, Tangerang</p>
+      <div class="footer-contacts">
+        <div>CS Admin: <a href="https://wa.me/6281297666500" target="_blank" rel="noopener"><strong>0812-9766-6500</strong></a></div>
+        <div>Sukirman: <a href="https://wa.me/6281315953328" target="_blank" rel="noopener"><strong>0813-1595-3328</strong></a></div>
+      </div>
+      <div class="price-row" style="justify-content:center;margin-bottom:8px">
+        <span class="price-old">Rp30.000.000</span>
+        <span class="price-new">Rp10.000.000</span>
+      </div>
+      <p class="price-note" style="margin-bottom:20px">Investasi sekali, untuk selamanya</p>
+      <a href="#daftar" class="btn btn-gold">Ambil Kelas Sekarang ↓</a>
+      <p class="footer-copy">© <span id="year">2026</span> Ruang Bangkit · Private Class Bisnis Kontraktor bersama Sukirman (Owner &amp; CEO Alusindo Contractor).</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const cfg = window.PC_CONFIG;
+      const STORAGE_KEY = "rb_pc_booking_v1";
+      const fmtRp = (n) => "Rp" + Number(n || 0).toLocaleString("id-ID");
+      const yr = document.getElementById("year");
+      if (yr) yr.textContent = new Date().getFullYear();
+
+      // Hydrate bank numbers
+      document.getElementById("bcaHolder").textContent = cfg.banks.bca.holder || cfg.accountHolder;
+      document.getElementById("mandiriHolder").textContent = cfg.banks.mandiri.holder || cfg.accountHolder;
+      document.getElementById("bcaNum").textContent = cfg.banks.bca.number;
+      document.getElementById("mandiriNum").textContent = cfg.banks.mandiri.number;
+
+      const isPlaceholder = (s) => !s || String(s).toUpperCase().includes("ISI NO REK");
+      if (isPlaceholder(cfg.banks.bca.number) || isPlaceholder(cfg.banks.mandiri.number)) {
+        document.getElementById("bankNotice").classList.add("is-show");
+      }
+
+      // Booking state
+      let state = {
+        step: 1,
+        invoiceNo: "",
+        createdAt: "",
+        name: "",
+        phone: "",
+        address: "",
+        stage: "Baru mau mulai usaha kontraktor",
+        note: "",
+        bank: "bca",
+        proofName: "",
+        proofSize: ""
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.invoiceNo) state = Object.assign(state, saved);
+      } catch (e) {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function generateInvoice() {
+        const d = new Date();
+        const yy = String(d.getFullYear()).slice(-2);
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const rand = String(Math.floor(1000 + Math.random() * 9000));
+        return `RB-PC-${yy}${mm}${dd}-${rand}`;
+      }
+
+      function setStep(n) {
+        state.step = n;
+        [1, 2, 3].forEach((i) => {
+          document.getElementById(`pane-${i}`).classList.toggle("is-active", i === n);
+          const pill = document.getElementById(`pill-${i}`);
+          pill.classList.toggle("is-active", i === n);
+          pill.classList.toggle("is-done", i < n);
+        });
+        saveState();
+      }
+
+      function showErr(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.classList.toggle("is-show", Boolean(msg));
+      }
+
+      function copyText(text, btn) {
+        const done = () => {
+          const orig = btn.textContent;
+          btn.textContent = "✓ Tersalin!";
+          btn.classList.add("is-copied");
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("is-copied");
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const t = document.getElementById(btn.dataset.copyTarget);
+          if (t) copyText(t.textContent.trim(), btn);
+        });
+      });
+      document.querySelectorAll("[data-copy-raw]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(btn.dataset.copyRaw, btn);
+        });
+      });
+      document.getElementById("copyBcaBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectBank("bca");
+        copyText(cfg.banks.bca.number.replace(/\s+/g, ""), e.currentTarget);
+      });
+      document.getElementById("copyMandiriBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectBank("mandiri");
+        copyText(cfg.banks.mandiri.number.replace(/\s+/g, ""), e.currentTarget);
+      });
+
+      function selectBank(key) {
+        state.bank = key;
+        document.querySelectorAll("#bankGrid .bank-card").forEach((card) => {
+          const active = card.dataset.bank === key;
+          card.classList.toggle("is-selected", active);
+          card.querySelector(".bank-pick").textContent = active ? "● Dipilih" : "○ Pilih Bank";
+        });
+        saveState();
+      }
+      document.querySelectorAll("#bankGrid .bank-card").forEach((card) => {
+        card.addEventListener("click", () => selectBank(card.dataset.bank));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectBank(card.dataset.bank); }
+        });
+      });
+
+      if (state.name) document.getElementById("cfName").value = state.name;
+      if (state.phone) document.getElementById("cfPhone").value = state.phone;
+      if (state.address) document.getElementById("cfAddress").value = state.address;
+      if (state.stage) document.getElementById("cfStage").value = state.stage;
+      if (state.note) document.getElementById("cfNote").value = state.note;
+      selectBank(state.bank || "bca");
+
+      document.getElementById("regForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cfName").value.trim();
+        const phone = document.getElementById("cfPhone").value.trim();
+        const address = document.getElementById("cfAddress").value.trim();
+        const stage = document.getElementById("cfStage").value;
+        const note = document.getElementById("cfNote").value.trim();
+        if (!name || !phone || !address) {
+          showErr("err-1", "Mohon lengkapi Nama Lengkap, No. WhatsApp, dan Alamat/Kota terlebih dahulu.");
+          return;
+        }
+        showErr("err-1", "");
+        state.name = name;
+        state.phone = phone;
+        state.address = address;
+        state.stage = stage;
+        state.note = note;
+        if (!state.invoiceNo) {
+          state.invoiceNo = generateInvoice();
+          state.createdAt = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+        }
+        document.getElementById("payInvNum").textContent = state.invoiceNo;
+        setStep(2);
+        document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
+      });
+
+      const proofInput = document.getElementById("proofFile");
+      const proofPreview = document.getElementById("proofPreview");
+      const proofThumb = document.getElementById("proofThumb");
+      const proofPdfIco = document.getElementById("proofPdfIco");
+      proofInput.addEventListener("change", () => {
+        const f = proofInput.files && proofInput.files[0];
+        if (!f) return;
+        if (f.size > 10 * 1024 * 1024) {
+          showErr("err-2", "Ukuran file maksimal 10 MB.");
+          proofInput.value = "";
+          return;
+        }
+        showErr("err-2", "");
+        state.proofName = f.name;
+        state.proofSize = Math.max(1, Math.round(f.size / 1024)) + " KB";
+        document.getElementById("proofFileName").textContent = f.name;
+        document.getElementById("proofFileSize").textContent = `${state.proofSize} · Siap dikirim ke WhatsApp`;
+        proofPreview.classList.add("is-show");
+        if (f.type && f.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            proofThumb.src = ev.target.result;
+            proofThumb.style.display = "block";
+            proofPdfIco.style.display = "none";
+          };
+          reader.readAsDataURL(f);
+        } else {
+          proofThumb.style.display = "none";
+          proofPdfIco.style.display = "grid";
+        }
+        saveState();
+      });
+
+      document.getElementById("backTo1Btn").addEventListener("click", () => setStep(1));
+
+      function buildWaMessage(recipientLabel) {
+        const bank = cfg.banks[state.bank] || cfg.banks.bca;
+        return [
+          `Halo ${recipientLabel},`,
+          `Saya sudah mendaftar & membayar *${cfg.programName}* bersama Pak ${cfg.mentorName}.`,
+          ``,
+          `*No. Invoice:* ${state.invoiceNo}`,
+          `*Nama:* ${state.name}`,
+          `*No. WA:* ${state.phone}`,
+          `*Alamat:* ${state.address}`,
+          `*Kondisi Usaha:* ${state.stage}`,
+          state.note ? `*Target / Catatan:* ${state.note}` : null,
+          `*Bank Tujuan:* ${bank.label} (${bank.number})`,
+          `*Nominal:* ${fmtRp(cfg.promoPrice)}`,
+          `*File Bukti:* ${state.proofName || "(terlampir di chat)"}`,
+          ``,
+          `Foto/PDF bukti transfer saya lampirkan di bawah pesan ini. Mohon verifikasi dan info jadwal onboarding Private Class-nya. Terima kasih!`
+        ].filter((v) => v !== null).join("\n");
+      }
+
+      function renderInvoiceStep() {
+        const bank = cfg.banks[state.bank] || cfg.banks.bca;
+        const rows = [
+          ["Nomor Invoice", state.invoiceNo],
+          ["Tanggal", state.createdAt || "-"],
+          ["Program", cfg.programName],
+          ["Nama Peserta", state.name],
+          ["No. WhatsApp", state.phone],
+          ["Alamat / Kota", state.address],
+          ["Kondisi Usaha", state.stage],
+          ["Transfer Ke", `${bank.label} — ${bank.number}`],
+          ["Bukti Transfer", state.proofName || "Siap dilampirkan di WA"]
+        ];
+        document.getElementById("invoiceRows").innerHTML = rows
+          .map(([k, v]) => `<div class="inv-row"><span>${k}</span><strong>${String(v).replace(/</g, "&lt;")}</strong></div>`)
+          .join("");
+        document.getElementById("reminderFileName").textContent = state.proofName || "bukti transfer Anda";
+
+        document.getElementById("sendCsWaBtn").href =
+          `https://wa.me/${cfg.csAdminWa}?text=${encodeURIComponent(buildWaMessage("CS-Admin Ruang Bangkit"))}`;
+        document.getElementById("sendMentorWaBtn").href =
+          `https://wa.me/${cfg.mentorWa}?text=${encodeURIComponent(buildWaMessage("Pak Sukirman"))}`;
+      }
+
+      document.getElementById("submitProofBtn").addEventListener("click", () => {
+        if (!state.proofName) {
+          showErr("err-2", "Silakan upload / pilih foto atau PDF bukti transfer terlebih dahulu.");
+          return;
+        }
+        if (!document.getElementById("paidConfirm").checked) {
+          showErr("err-2", "Centang pernyataan sudah transfer Rp10.000.000 terlebih dahulu.");
+          return;
+        }
+        showErr("err-2", "");
+        renderInvoiceStep();
+        setStep(3);
+        document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("newRegBtn").addEventListener("click", () => {
+        state = {
+          step: 1, invoiceNo: "", createdAt: "", name: "", phone: "", address: "",
+          stage: "Baru mau mulai usaha kontraktor", note: "", bank: "bca", proofName: "", proofSize: ""
+        };
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        document.getElementById("regForm").reset();
+        proofInput.value = "";
+        proofPreview.classList.remove("is-show");
+        document.getElementById("paidConfirm").checked = false;
+        setStep(1);
+        document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
+      });
+
+      if (state.invoiceNo && state.step === 2) {
+        document.getElementById("payInvNum").textContent = state.invoiceNo;
+        setStep(2);
+      } else if (state.invoiceNo && state.step === 3 && state.proofName) {
+        renderInvoiceStep();
+        setStep(3);
+      }
+    })();
+  </script>
+</body>
+</html>
