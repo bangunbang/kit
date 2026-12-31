@@ -803,11 +803,16 @@
   <!-- ========= CONFIG REKENING & WHATSAPP (EDIT DI SINI SAJA) ========= -->
   <script>
     window.PC_CONFIG = {
+      programSlug: "private-class",
       programName: "Private Class & Mentoring Bisnis Kontraktor",
       mentorName: "Sukirman",
       mentorRole: "Owner & CEO Alusindo Contractor",
       normalPrice: 30000000,
       promoPrice: 10000000,
+      // Supabase Ruang Bangkit (tabel rb_orders, rb_order_proofs, bucket rb-bukti-bayar)
+      supabaseUrl: "https://kxnmufgjipuvlgszcprp.supabase.co",
+      supabaseKey: "sb_publishable_z2GXa_me7nvvxYj9m22swQ_MMenNUHk",
+      supabaseBucket: "rb-bukti-bayar",
       // Nomor WA tujuan konfirmasi pembayaran & jadwal
       csAdminWa: "6281297666500",
       csAdminDisplay: "0812-9766-6500",
@@ -1184,8 +1189,8 @@
               </div>
             </div>
 
-            <div class="wa-reminder">
-              <strong>📌 Penting:</strong> Saat chat WhatsApp terbuka, jangan lupa <strong>lampirkan foto / PDF bukti transfer</strong> (<span id="reminderFileName">file Anda</span>) langsung di dalam chat agar admin segera memverifikasi pendaftaran &amp; menjadwalkan onboarding Private Class Anda.
+            <div class="wa-reminder" id="waReminderBox">
+              <strong>✅ Tersimpan Otomatis:</strong> Data pendaftaran &amp; bukti transfer Anda (<span id="reminderFileName">file Anda</span>) sudah tersimpan aman. Kirim pesan ke WhatsApp di bawah — link bukti transfer otomatis ikut terlampir di pesan.
             </div>
 
             <div class="wa-actions">
@@ -1241,11 +1246,15 @@
       }
 
       // Booking state
+      let pendingProofBlob = null;
+      let pendingProofExt = "webp";
+      let pendingProofMime = "image/webp";
       let state = {
         step: 1,
         invoiceNo: "",
         uniqueCode: 0,
         totalAmount: 0,
+        orderSaved: false,
         createdAt: "",
         name: "",
         phone: "",
@@ -1254,7 +1263,9 @@
         note: "",
         bank: "bca",
         proofName: "",
-        proofSize: ""
+        proofSize: "",
+        proofPath: "",
+        proofUrl: ""
       };
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -1263,6 +1274,140 @@
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function sbHeaders(extra) {
+        return Object.assign({ apikey: cfg.supabaseKey }, extra || {});
+      }
+
+      function randomHex(len) {
+        const arr = new Uint8Array(Math.ceil(len / 2));
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+        else for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+        return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("").slice(0, len);
+      }
+
+      async function compressImageToWebp(file) {
+        if (!file.type || !file.type.startsWith("image/")) {
+          const ext = (file.name.split(".").pop() || "pdf").toLowerCase().replace(/[^a-z0-9]/g, "") || "pdf";
+          return { blob: file, ext, mime: file.type || "application/pdf", dataUrl: null };
+        }
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 1280;
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              canvas.toBlob((blob) => {
+                if (blob && blob.size > 0 && blob.size < file.size) {
+                  resolve({ blob, ext: "webp", mime: "image/webp", dataUrl: ev.target.result });
+                } else {
+                  const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+                  resolve({ blob: file, ext, mime: file.type || "image/jpeg", dataUrl: ev.target.result });
+                }
+              }, "image/webp", 0.8);
+            };
+            img.onerror = () => resolve({ blob: file, ext: "jpg", mime: file.type || "image/jpeg", dataUrl: ev.target.result });
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => resolve({ blob: file, ext: "jpg", mime: file.type || "image/jpeg", dataUrl: null });
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function reserveOrderInSupabase() {
+        if (!cfg.supabaseUrl || !cfg.supabaseKey || state.orderSaved) return { ok: true };
+        const bank = cfg.banks[state.bank] || cfg.banks.bca;
+        for (let attempt = 0; attempt < 8; attempt++) {
+          if (attempt > 0 || !state.uniqueCode || state.uniqueCode < 101 || state.uniqueCode > 999) {
+            state.uniqueCode = generateUniqueCode();
+          }
+          state.totalAmount = Number(cfg.promoPrice) + Number(state.uniqueCode);
+          const payload = {
+            invoice_no: state.invoiceNo,
+            program_slug: cfg.programSlug,
+            program_name: cfg.programName,
+            customer_name: state.name,
+            customer_phone: state.phone,
+            customer_address: state.address,
+            topic_or_stage: state.stage,
+            note: state.note || "",
+            bank_code: bank.code,
+            bank_account: `${bank.number} ${bank.holder}`,
+            base_amount: Number(cfg.promoPrice),
+            unique_code: Number(state.uniqueCode),
+            total_amount: Number(state.totalAmount),
+            status: "pending"
+          };
+          const res = await fetch(`${cfg.supabaseUrl}/rest/v1/rb_orders`, {
+            method: "POST",
+            headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            state.orderSaved = true;
+            saveState();
+            return { ok: true };
+          }
+          if (res.status === 409) {
+            const errTxt = await res.text().catch(() => "");
+            if (errTxt.includes("invoice_no")) state.invoiceNo = generateInvoice();
+            continue;
+          }
+          const errMsg = await res.text().catch(() => res.statusText);
+          return { ok: false, error: errMsg };
+        }
+        return { ok: false, error: "Slot kode unik sedang penuh, coba lagi sesaat." };
+      }
+
+      async function uploadProofToSupabase() {
+        if (!cfg.supabaseUrl || !cfg.supabaseKey) return { ok: false, error: "Supabase belum dikonfigurasi." };
+        if (!pendingProofBlob) return { ok: Boolean(state.proofUrl), url: state.proofUrl };
+        if (!state.orderSaved) {
+          const r = await reserveOrderInSupabase();
+          if (!r.ok) return r;
+        }
+        const safeInv = state.invoiceNo.replace(/[^A-Za-z0-9_-]/g, "");
+        const objectPath = `bukti/${cfg.programSlug}/${safeInv}-${randomHex(10)}.${pendingProofExt}`;
+        const upRes = await fetch(`${cfg.supabaseUrl}/storage/v1/object/${cfg.supabaseBucket}/${objectPath}`, {
+          method: "POST",
+          headers: sbHeaders({ "Content-Type": pendingProofMime, "x-upsert": "false" }),
+          body: pendingProofBlob
+        });
+        if (!upRes.ok) {
+          const errTxt = await upRes.text().catch(() => upRes.statusText);
+          return { ok: false, error: `Upload gagal (${upRes.status}): ${errTxt}` };
+        }
+        const publicUrl = `${cfg.supabaseUrl}/storage/v1/object/public/${cfg.supabaseBucket}/${objectPath}`;
+        const bank = cfg.banks[state.bank] || cfg.banks.bca;
+        const metaRes = await fetch(`${cfg.supabaseUrl}/rest/v1/rb_order_proofs`, {
+          method: "POST",
+          headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+          body: JSON.stringify({
+            invoice_no: state.invoiceNo,
+            bank_code: bank.code,
+            bank_account: `${bank.number} ${bank.holder}`,
+            proof_path: objectPath,
+            proof_url: publicUrl,
+            file_name: state.proofName || "",
+            file_size_bytes: pendingProofBlob.size || 0
+          })
+        });
+        if (!metaRes.ok) {
+          const errTxt = await metaRes.text().catch(() => metaRes.statusText);
+          return { ok: false, error: `Gagal simpan data bukti (${metaRes.status}): ${errTxt}` };
+        }
+        state.proofPath = objectPath;
+        state.proofUrl = publicUrl;
+        saveState();
+        return { ok: true, url: publicUrl };
       }
 
       function generateUniqueCode() {
@@ -1395,7 +1540,7 @@
       if (state.note) document.getElementById("cfNote").value = state.note;
       selectBank(state.bank || "bca");
 
-      document.getElementById("regForm").addEventListener("submit", (e) => {
+      document.getElementById("regForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("cfName").value.trim();
         const phone = document.getElementById("cfPhone").value.trim();
@@ -1416,6 +1561,21 @@
           state.invoiceNo = generateInvoice();
           state.createdAt = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
         }
+        const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+        const origTxt = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Menyiapkan Invoice & Kode Unik...";
+        try {
+          const r = await reserveOrderInSupabase();
+          if (!r.ok) {
+            console.warn("Supabase reserve order warning:", r.error);
+          }
+        } catch (err) {
+          console.warn("Supabase offline fallback:", err);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origTxt;
+        }
         ensureUniqueTransfer();
         document.getElementById("payInvNum").textContent = state.invoiceNo;
         renderTransferSummary();
@@ -1427,7 +1587,7 @@
       const proofPreview = document.getElementById("proofPreview");
       const proofThumb = document.getElementById("proofThumb");
       const proofPdfIco = document.getElementById("proofPdfIco");
-      proofInput.addEventListener("change", () => {
+      proofInput.addEventListener("change", async () => {
         const f = proofInput.files && proofInput.files[0];
         if (!f) return;
         if (f.size > 10 * 1024 * 1024) {
@@ -1436,19 +1596,21 @@
           return;
         }
         showErr("err-2", "");
+        const packed = await compressImageToWebp(f);
+        pendingProofBlob = packed.blob;
+        pendingProofExt = packed.ext;
+        pendingProofMime = packed.mime;
         state.proofName = f.name;
-        state.proofSize = Math.max(1, Math.round(f.size / 1024)) + " KB";
+        state.proofUrl = "";
+        state.proofPath = "";
+        state.proofSize = Math.max(1, Math.round(packed.blob.size / 1024)) + " KB";
         document.getElementById("proofFileName").textContent = f.name;
-        document.getElementById("proofFileSize").textContent = `${state.proofSize} · Siap dikirim ke WhatsApp`;
+        document.getElementById("proofFileSize").textContent = `${state.proofSize} · Siap diunggah otomatis`;
         proofPreview.classList.add("is-show");
-        if (f.type && f.type.startsWith("image/")) {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            proofThumb.src = ev.target.result;
-            proofThumb.style.display = "block";
-            proofPdfIco.style.display = "none";
-          };
-          reader.readAsDataURL(f);
+        if (packed.dataUrl) {
+          proofThumb.src = packed.dataUrl;
+          proofThumb.style.display = "block";
+          proofPdfIco.style.display = "none";
         } else {
           proofThumb.style.display = "none";
           proofPdfIco.style.display = "grid";
@@ -1476,8 +1638,11 @@
           `*Kode Unik Transfer:* +${state.uniqueCode}`,
           `*Total Transfer Tepat:* ${fmtRp(state.totalAmount)}`,
           `*File Bukti:* ${state.proofName || "(terlampir di chat)"}`,
+          state.proofUrl ? `*Link Bukti Transfer:* ${state.proofUrl}` : null,
           ``,
-          `Foto/PDF bukti transfer saya lampirkan di bawah pesan ini. Mohon verifikasi dan info jadwal onboarding Private Class-nya. Terima kasih!`
+          state.proofUrl
+            ? `Bukti transfer sudah tersimpan pada link di atas. Mohon verifikasi mutasi sesuai kode unik *+${state.uniqueCode}* dan info jadwal onboarding Private Class-nya. Terima kasih!`
+            : `Foto/PDF bukti transfer saya lampirkan di bawah pesan ini. Mohon verifikasi dan info jadwal onboarding Private Class-nya. Terima kasih!`
         ].filter((v) => v !== null).join("\n");
       }
 
@@ -1500,8 +1665,17 @@
         document.getElementById("invoiceRows").innerHTML = rows
           .map(([k, v]) => `<div class="inv-row"><span>${k}</span><strong>${String(v).replace(/</g, "&lt;")}</strong></div>`)
           .join("");
+        if (state.proofUrl) {
+          document.getElementById("invoiceRows").innerHTML +=
+            `<div class="inv-row"><span>Arsip Bukti (Cloud)</span><strong><a href="${state.proofUrl}" target="_blank" rel="noopener noreferrer" style="color:#0b5aa2;text-decoration:underline">Lihat Bukti Transfer ↗</a></strong></div>`;
+        }
         document.getElementById("invTotalExact").textContent = fmtRp(state.totalAmount);
-        document.getElementById("reminderFileName").textContent = state.proofName || "bukti transfer Anda";
+        const remBox = document.getElementById("waReminderBox");
+        if (state.proofUrl) {
+          remBox.innerHTML = `<strong>✅ Tersimpan Aman di Cloud:</strong> Bukti transfer (<span>${(state.proofName || "file").replace(/</g, "&lt;")}</span>) sudah terunggah &amp; linknya otomatis masuk ke pesan WhatsApp CS-Admin &amp; Pak Sukirman. <a href="${state.proofUrl}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:700">Lihat bukti ↗</a>`;
+        } else {
+          remBox.innerHTML = `<strong>📌 Penting:</strong> Saat chat WhatsApp terbuka, jangan lupa <strong>lampirkan foto / PDF bukti transfer</strong> (<span>${(state.proofName || "bukti transfer Anda").replace(/</g, "&lt;")}</span>) langsung di dalam chat.`;
+        }
 
         document.getElementById("sendCsWaBtn").href =
           `https://wa.me/${cfg.csAdminWa}?text=${encodeURIComponent(buildWaMessage("CS-Admin Ruang Bangkit"))}`;
@@ -1509,7 +1683,7 @@
           `https://wa.me/${cfg.mentorWa}?text=${encodeURIComponent(buildWaMessage("Pak Sukirman"))}`;
       }
 
-      document.getElementById("submitProofBtn").addEventListener("click", () => {
+      document.getElementById("submitProofBtn").addEventListener("click", async () => {
         ensureUniqueTransfer();
         if (!state.proofName) {
           showErr("err-2", "Silakan upload / pilih foto atau PDF bukti transfer terlebih dahulu.");
@@ -1520,15 +1694,33 @@
           return;
         }
         showErr("err-2", "");
+        const btn = document.getElementById("submitProofBtn");
+        const origTxt = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Mengunggah Bukti ke Server...";
+        try {
+          const up = await uploadProofToSupabase();
+          if (!up.ok) {
+            showErr("err-2", `Bukti belum berhasil tersimpan ke server (${up.error}). Silakan coba klik ulang.`);
+            return;
+          }
+        } catch (err) {
+          showErr("err-2", "Koneksi gagal saat mengunggah bukti. Periksa internet lalu coba klik ulang.");
+          return;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origTxt;
+        }
         renderInvoiceStep();
         setStep(3);
         document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
       });
 
       document.getElementById("newRegBtn").addEventListener("click", () => {
+        pendingProofBlob = null;
         state = {
-          step: 1, invoiceNo: "", uniqueCode: 0, totalAmount: 0, createdAt: "", name: "", phone: "", address: "",
-          stage: "Baru mau mulai usaha kontraktor", note: "", bank: "bca", proofName: "", proofSize: ""
+          step: 1, invoiceNo: "", uniqueCode: 0, totalAmount: 0, orderSaved: false, createdAt: "", name: "", phone: "", address: "",
+          stage: "Baru mau mulai usaha kontraktor", note: "", bank: "bca", proofName: "", proofSize: "", proofPath: "", proofUrl: ""
         };
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         document.getElementById("regForm").reset();
