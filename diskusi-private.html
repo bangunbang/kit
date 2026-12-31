@@ -464,6 +464,49 @@
     }
     .inv-chip small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
     .inv-chip strong { font-size: 16px; color: var(--gold); word-break: break-all; }
+    .transfer-breakdown {
+      margin-bottom: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(232, 189, 77, 0.12), rgba(20, 22, 26, 0.96));
+      border: 1.5px solid rgba(232, 189, 77, 0.5);
+    }
+    .tb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 5px 0;
+      font-size: 13.5px;
+      color: #d7dde2;
+    }
+    .tb-row strong { color: #fff; font-weight: 700; }
+    .tb-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(232, 189, 77, 0.2);
+      border: 1px solid rgba(232, 189, 77, 0.55);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .tb-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(232, 189, 77, 0.4);
+    }
+    .tb-total small { display: block; font-size: 11px; color: #e9d9ab; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    .tb-total-num { font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--gold); letter-spacing: 0.01em; line-height: 1.15; }
+    .tb-hint { margin: 8px 0 0; font-size: 12px; color: #fde68a; line-height: 1.45; }
+    .tb-last3 { background: rgba(232, 189, 77, 0.28); color: #fff; padding: 0 4px; border-radius: 5px; }
 
     .bank-notice {
       display: none;
@@ -900,6 +943,7 @@
               <div style="text-align:right">
                 <small>Biaya Investasi</small>
                 <strong style="color:var(--gold)">Rp500.000</strong>
+                <small style="color:#d6dce2;font-size:11px">+ kode unik 3 digit otomatis</small>
               </div>
             </div>
 
@@ -946,21 +990,33 @@
             <h3 class="pane-title">Langkah 2 — Pembayaran &amp; Upload Bukti</h3>
             <p class="pane-sub">Pilih bank tujuan (BCA atau Mandiri), salin nomor rekening, lalu unggah bukti transfer Anda.</p>
 
-            <div class="inv-bar">
+            <div class="inv-bar" style="grid-template-columns:1fr">
               <div class="inv-chip">
                 <div>
                   <small>Nomor Invoice</small>
                   <strong id="payInvNum">RB-ATA-0000</strong>
                 </div>
-                <button type="button" class="copy-btn" data-copy-target="payInvNum">Salin</button>
+                <button type="button" class="copy-btn" data-copy-target="payInvNum">Salin Invoice</button>
               </div>
-              <div class="inv-chip">
+            </div>
+
+            <div class="transfer-breakdown">
+              <div class="tb-row">
+                <span>Harga Program</span>
+                <strong id="tbBasePrice">Rp500.000</strong>
+              </div>
+              <div class="tb-row">
+                <span>Kode Unik Transfer <span style="font-size:11.5px;color:#b7bec4">(penanda transfer Anda)</span></span>
+                <span class="tb-code" id="tbUniqueCode">+000</span>
+              </div>
+              <div class="tb-total">
                 <div>
-                  <small>Total Transfer</small>
-                  <strong>Rp500.000</strong>
+                  <small>Total yang Harus Ditransfer</small>
+                  <div class="tb-total-num" id="tbExactTotal">Rp500.000</div>
                 </div>
-                <button type="button" class="copy-btn" data-copy-raw="500000">Salin Nominal</button>
+                <button type="button" class="copy-btn" id="copyTotalBtn">Salin Nominal Tepat</button>
               </div>
+              <p class="tb-hint">💡 Transfer <strong>tepat hingga 3 digit terakhir</strong> agar admin langsung mengenali pembayaran Anda di mutasi bank tanpa tertukar peserta lain.</p>
             </div>
 
             <div class="bank-notice" id="bankNotice">
@@ -1007,7 +1063,7 @@
 
             <label class="confirm-check">
               <input type="checkbox" id="paidConfirm" />
-              <span>Saya menyatakan sudah mentransfer sebesar <strong>Rp500.000</strong> ke rekening yang dipilih di atas.</span>
+              <span>Saya menyatakan sudah mentransfer tepat sebesar <strong id="confirmAmountText">Rp500.000</strong> (termasuk kode unik <strong id="confirmUniqueText">+000</strong>) ke rekening yang dipilih di atas.</span>
             </label>
 
             <div class="pane-actions">
@@ -1031,8 +1087,8 @@
               </div>
               <div class="inv-rows" id="invoiceRows"></div>
               <div class="inv-total">
-                <span>Total Pembayaran</span>
-                <span style="color:#b45309">Rp500.000</span>
+                <span>Total Transfer (Termasuk Kode Unik)</span>
+                <span style="color:#b45309" id="invTotalExact">Rp500.000</span>
               </div>
             </div>
 
@@ -1108,6 +1164,8 @@
       let state = {
         step: 1,
         invoiceNo: "",
+        uniqueCode: 0,
+        totalAmount: 0,
         createdAt: "",
         name: "",
         phone: "",
@@ -1127,6 +1185,30 @@
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function generateUniqueCode() {
+        return Math.floor(101 + Math.random() * 899); // 101..999 (selalu 3 digit)
+      }
+
+      function ensureUniqueTransfer() {
+        if (!state.uniqueCode || state.uniqueCode < 101 || state.uniqueCode > 999) {
+          state.uniqueCode = generateUniqueCode();
+        }
+        state.totalAmount = Number(cfg.promoPrice) + Number(state.uniqueCode);
+      }
+
+      function renderTransferSummary() {
+        ensureUniqueTransfer();
+        const formatted = fmtRp(state.totalAmount);
+        const highlighted = formatted.length > 3
+          ? `${formatted.slice(0, -3)}<span class="tb-last3">${formatted.slice(-3)}</span>`
+          : formatted;
+        document.getElementById("tbBasePrice").textContent = fmtRp(cfg.promoPrice);
+        document.getElementById("tbUniqueCode").textContent = `+${state.uniqueCode}`;
+        document.getElementById("tbExactTotal").innerHTML = highlighted;
+        document.getElementById("confirmAmountText").textContent = formatted;
+        document.getElementById("confirmUniqueText").textContent = `+${state.uniqueCode}`;
       }
 
       function generateInvoice() {
@@ -1198,6 +1280,11 @@
           copyText(btn.dataset.copyRaw, btn);
         });
       });
+      document.getElementById("copyTotalBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        ensureUniqueTransfer();
+        copyText(String(state.totalAmount), e.currentTarget);
+      });
       document.getElementById("copyBcaBtn").addEventListener("click", (e) => {
         e.stopPropagation();
         selectBank("bca");
@@ -1255,7 +1342,9 @@
           state.invoiceNo = generateInvoice();
           state.createdAt = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
         }
+        ensureUniqueTransfer();
         document.getElementById("payInvNum").textContent = state.invoiceNo;
+        renderTransferSummary();
         setStep(2);
         document.getElementById("daftar").scrollIntoView({ behavior: "smooth" });
       });
@@ -1297,6 +1386,7 @@
       document.getElementById("backTo1Btn").addEventListener("click", () => setStep(1));
 
       function buildWaMessage(recipientLabel) {
+        ensureUniqueTransfer();
         const bank = cfg.banks[state.bank] || cfg.banks.bca;
         const lines = [
           `Halo ${recipientLabel},`,
@@ -1308,8 +1398,10 @@
           `*Alamat:* ${state.address}`,
           `*Fokus Topik:* ${state.topic}`,
           state.note ? `*Catatan Usaha:* ${state.note}` : null,
-          `*Bank Tujuan:* ${bank.label} (${bank.number})`,
-          `*Nominal:* ${fmtRp(cfg.promoPrice)}`,
+          `*Bank Tujuan:* ${bank.label} (${bank.number} ${bank.holder})`,
+          `*Harga Program:* ${fmtRp(cfg.promoPrice)}`,
+          `*Kode Unik Transfer:* +${state.uniqueCode}`,
+          `*Total Transfer Tepat:* ${fmtRp(state.totalAmount)}`,
           `*File Bukti:* ${state.proofName || "(terlampir di chat)"}`,
           ``,
           `Foto/PDF bukti transfer saya lampirkan di bawah pesan ini. Mohon verifikasi dan info jadwal ketemu privatnya. Terima kasih!`
@@ -1318,6 +1410,7 @@
       }
 
       function renderInvoiceStep() {
+        ensureUniqueTransfer();
         const bank = cfg.banks[state.bank] || cfg.banks.bca;
         const rows = [
           ["Nomor Invoice", state.invoiceNo],
@@ -1327,12 +1420,15 @@
           ["No. WhatsApp", state.phone],
           ["Alamat / Kota", state.address],
           ["Fokus Topik", state.topic],
-          ["Transfer Ke", `${bank.label} — ${bank.number}`],
+          ["Transfer Ke", `${bank.label} — ${bank.number} (${bank.holder})`],
+          ["Harga Program", fmtRp(cfg.promoPrice)],
+          ["Kode Unik Transfer", `+${state.uniqueCode}`],
           ["Bukti Transfer", state.proofName || "Siap dilampirkan di WA"]
         ];
         document.getElementById("invoiceRows").innerHTML = rows
           .map(([k, v]) => `<div class="inv-row"><span>${k}</span><strong>${String(v).replace(/</g, "&lt;")}</strong></div>`)
           .join("");
+        document.getElementById("invTotalExact").textContent = fmtRp(state.totalAmount);
         document.getElementById("reminderFileName").textContent = state.proofName || "bukti transfer Anda";
 
         document.getElementById("sendCsWaBtn").href =
@@ -1343,12 +1439,13 @@
 
       // Step 2 submit -> Step 3 Invoice
       document.getElementById("submitProofBtn").addEventListener("click", () => {
+        ensureUniqueTransfer();
         if (!state.proofName) {
           showErr("err-2", "Silakan upload / pilih foto atau PDF bukti transfer terlebih dahulu.");
           return;
         }
         if (!document.getElementById("paidConfirm").checked) {
-          showErr("err-2", "Centang pernyataan sudah transfer Rp500.000 terlebih dahulu.");
+          showErr("err-2", `Centang pernyataan sudah transfer tepat ${fmtRp(state.totalAmount)} terlebih dahulu.`);
           return;
         }
         showErr("err-2", "");
@@ -1359,7 +1456,7 @@
 
       document.getElementById("newRegBtn").addEventListener("click", () => {
         state = {
-          step: 1, invoiceNo: "", createdAt: "", name: "", phone: "", address: "",
+          step: 1, invoiceNo: "", uniqueCode: 0, totalAmount: 0, createdAt: "", name: "", phone: "", address: "",
           topic: "Harga & RAB", note: "", bank: "bca", proofName: "", proofSize: ""
         };
         try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
@@ -1374,8 +1471,10 @@
       // Keep step clean on reload
       if (state.invoiceNo && state.step === 2) {
         document.getElementById("payInvNum").textContent = state.invoiceNo;
+        renderTransferSummary();
         setStep(2);
       } else if (state.invoiceNo && state.step === 3 && state.proofName) {
+        renderTransferSummary();
         renderInvoiceStep();
         setStep(3);
       }
